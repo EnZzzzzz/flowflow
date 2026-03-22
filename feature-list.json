@@ -115,7 +115,7 @@
         "顶部搜索框过滤节点列表"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
@@ -133,7 +133,7 @@
         "点击空白处取消选中"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
@@ -150,7 +150,7 @@
         "选中节点时显示蓝色边框"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {

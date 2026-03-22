@@ -1,0 +1,94 @@
+# 项目记忆
+
+## 项目概览
+FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
+
+## 技术栈 & 架构
+
+### 技术选型
+- React 18 + TypeScript + Vite
+- @xyflow/react v12（原 reactflow，注意 API 与旧版不同）
+- Zustand（全局状态管理，单 store：`useWorkflowStore`）
+- React Router v6（路由）
+- Tailwind CSS v4（通过 vite plugin 接入，`@import "tailwindcss"` in index.css）
+
+### 目录结构
+```
+frontend/src/
+├── components/
+│   └── editor/
+│       ├── CustomNode.tsx      # React Flow 自定义节点（白色卡片样式）
+│       ├── FlowCanvas.tsx      # 画布核心（ReactFlow + 拖放 + 连线）
+│       └── NodeLibraryPanel.tsx # 左侧节点库面板（200px，可拖拽节点）
+├── pages/
+│   ├── EditorPage.tsx          # 编辑器页（ReactFlowProvider + 布局）
+│   ├── DashboardPage.tsx       # stub
+│   ├── QueuePage.tsx           # stub
+│   └── NodeLibraryPage.tsx     # stub
+├── store/
+│   └── workflowStore.ts        # 全局 Zustand store
+├── types/
+│   └── index.ts                # 全局类型定义
+└── index.css                   # 全局样式 + CSS 变量
+```
+
+### CSS 变量（index.css）
+```
+--brand-blue: #4F6FFF
+--sidebar-width: 240px
+--node-panel-width: 200px
+--props-panel-width: 280px
+--toolbar-height: 48px
+```
+
+### 节点类型颜色约定
+- input（输入）: `#4F6FFF`（品牌蓝）
+- transform（转换）: `#8B5CF6`（紫）
+- output（输出）: `#10B981`（绿）
+- control（控制）: `#F59E0B`（橙）
+- custom（自定义）: `#6B7280`（灰）
+
+### 核心模块
+
+**workflowStore.ts**
+- 8 个内置节点类型 mock 数据（webhook, http-request, json-parser, data-filter, text-template, condition, send-email, log）
+- `canvasNodes` / `canvasEdges`：当前编辑器画布状态
+- `onNodesChange` / `onEdgesChange`：用 `applyNodeChanges` / `applyEdgeChanges` 更新
+- `onConnect`：用 `addEdge` 添加连线
+- `addCanvasNode`：拖入新节点
+
+**FlowCanvas.tsx**
+- 使用 `useReactFlow()` 的 `screenToFlowPosition` 做拖入定位
+- `onDrop` 读取 `dataTransfer.getData('application/reactflow')` 获取节点类型 ID
+- `NODE_TYPES = { custom: CustomNode }`（必须定义在组件外，否则每次渲染都重新注册）
+
+**CustomNode.tsx**
+- `NodeProps` 的 `data` 字段在 @xyflow/react v12 是 `Record<string, unknown>`，用 cast 访问字段
+- Handle 的 `top` 用百分比均匀分布多端口：`((i+1)/(total+1)) * 100%`
+
+## 关键技术决策
+
+**为什么 canvas 状态存在 Zustand 而不是 ReactFlow 的 useNodesState？**
+> 工具栏（保存）、属性面板需要跨组件读写 canvas 状态，Zustand 让任意组件可以直接访问，避免 props drilling。代价是手动调用 `applyNodeChanges` / `applyEdgeChanges`。
+
+**ReactFlowProvider 放在 EditorPage 而不是 App**
+> 只有编辑器页需要 ReactFlow context（`useReactFlow()` hook），放在 EditorPage 避免污染其他页面。
+
+## 已完成功能
+- 2026-03-22：功能 7 — 左侧节点库面板（按类型分组，支持搜索，可拖拽节点到画布）
+- 2026-03-22：功能 8 — 画布核心（ReactFlow，拖放节点，连线，缩放 10%-200%，平移）
+- 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
+
+## 已知坑点 & 注意事项
+- `useReactFlow()` 必须在 `ReactFlowProvider` 内部调用，不要在 EditorPage 层调用，因为 Provider 就在 EditorPage 里
+- @xyflow/react v12 的 `NodeProps` 泛型限制：data 必须 extend `Record<string, unknown>`，自定义类型直接传会 TS 报错，需要用 `data as CustomNodeData` cast
+- `nodeTypes` 对象（传给 ReactFlow 的）必须定义在组件外部为常量，否则每次渲染重建会导致节点闪烁重新渲染
+- `@xyflow/react/dist/style.css` 必须在 FlowCanvas 里 import，否则 Handle 和边框样式缺失
+
+## 外部依赖 & 配置
+- 无外部 API，当前全部为 mock 数据 + localStorage（持久化待功能 11 实现）
+- 开发服务器：`http://localhost:5173`
+
+## 待研究 / 技术债
+- 功能 11（localStorage 持久化）：需要序列化 `canvasNodes + canvasEdges` → 存入 workflow 对象
+- 画布 undo/redo（功能 6 工具栏）：需要历史状态栈，可用 `zustand/middleware` 的 `temporal` 或手动实现

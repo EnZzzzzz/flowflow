@@ -26,9 +26,20 @@
 
 ---
 
+### 会话 2 - 编码 Agent（2026-03-22）
+- [x] 清理 App.css（移除 Vite 默认样式垃圾）
+- [x] 实现功能 7：左侧节点库面板（NodeLibraryPanel，200px，按类型分组，搜索，拖拽）
+- [x] 实现功能 8：画布核心（FlowCanvas，ReactFlow，拖放节点，连线，缩放，平移）
+- [x] 实现功能 9：自定义节点渲染（CustomNode，白色卡片，颜色色条，Handle 输入输出端口）
+- [x] 更新 workflowStore：canvas 状态（canvasNodes/canvasEdges + onChange/onConnect）+ 8 个内置节点类型 mock 数据
+- [x] TypeScript 类型检查通过，构建通过
+
+---
+
 ## 当前状态
-- 阶段：初始化完成，项目骨架就绪
-- 所有页面为 stub（占位符），等待逐个实现
+- 阶段：P0 编辑器核心实现中（功能 7/8/9 完成，6/10 待实现）
+- EditorPage 已可用：节点库面板 + 画布 + 自定义节点渲染
+- 其他页面仍为 stub（DashboardPage, QueuePage, NodeLibraryPage）
 - TypeScript 编译通过，无错误
 
 ## 功能优先级
@@ -42,16 +53,20 @@
 ---
 
 ## Next session handoff
-<!-- 每个 Agent 会话结束时必须更新此区域 -->
-- **当前已完成**：项目脚手架、路由、类型、store 基础结构、所有页面 stub
-- **下一任务**：实现 P0 功能——从 feature-list.json 中 ID 6~10（编辑器页）开始实现
-  - 建议顺序：8（画布）→ 9（自定义节点）→ 7（节点库面板）→ 6（工具栏）→ 10（属性面板）
+- **当前已完成**：功能 7（节点库面板）、8（画布）、9（自定义节点），App.css 已清理
+- **下一任务**：P0 剩余功能 6（编辑器工具栏）和 10（属性面板），然后 P1 功能 1（全局 NavBar）
+  - 建议顺序：6（工具栏：保存/运行/撤销）→ 10（属性面板：选中节点显示配置）→ 1（NavBar）
 - **注意事项**：
-  - 运行 `./init.sh` 验证环境后再开始
-  - 设计稿参考 docs/req0/design.pen，节点 SKQlM 是编辑器页
-  - React Flow 使用 @xyflow/react（v12），注意 API 与旧版 reactflow 不同
-  - 颜色主题：主蓝色 #4F6FFF，见 src/index.css 中 CSS 变量
-- **未解决问题**：App.css 文件未清理（Vite 默认样式），建议下一个 Agent 删除或清空它
+  - EditorPage 使用 `ReactFlowProvider` 包裹，FlowCanvas 内部用 `useReactFlow()` hook
+  - canvas 状态存在 Zustand store（canvasNodes/canvasEdges），不用组件本地 state
+  - @xyflow/react v12 的 `NodeProps` data 字段是 `Record<string, unknown>`，需要 cast
+  - 工具栏功能 6 需要 Ctrl+S 快捷键：监听 `keydown` 事件
+  - 属性面板功能 10 需要监听 React Flow 的 `onNodeClick` / `onEdgeClick` 事件，当前 EditorPage 已预留右侧 280px stub
+
+### 给下一任 Agent 的便条
+- **最棘手的技术挑战**：@xyflow/react v12 的 NodeProps 泛型 data 字段必须 extend `Record<string, unknown>`，直接用自定义类型要 cast，否则 TS 报错
+- **踩过的坑（避免重蹈覆辙）**：`useReactFlow()` 必须在 `ReactFlowProvider` 内部调用，FlowCanvas 被 EditorPage 的 ReactFlowProvider 包裹，不要重复包 Provider
+- **init.sh 是否已同步**：是（@xyflow/react 在初始化时已安装，本次无新依赖）
 
 ---
 

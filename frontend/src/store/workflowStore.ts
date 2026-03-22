@@ -1,5 +1,56 @@
 import { create } from 'zustand'
+import { applyNodeChanges, applyEdgeChanges, addEdge } from '@xyflow/react'
+import type { Node, Edge, NodeChange, EdgeChange, Connection } from '@xyflow/react'
 import type { Workflow, NodeTypeDefinition, WorkflowRun } from '../types'
+
+const BUILTIN_NODE_TYPES: NodeTypeDefinition[] = [
+  {
+    id: 'webhook', name: 'Webhook 触发', category: 'input',
+    inputs: [], outputs: [{ id: 'out', name: '载荷', type: 'object' }],
+    isBuiltin: true, color: '#4F6FFF',
+  },
+  {
+    id: 'http-request', name: 'HTTP 请求', category: 'input',
+    inputs: [], outputs: [{ id: 'out', name: '响应', type: 'object' }],
+    isBuiltin: true, color: '#4F6FFF',
+  },
+  {
+    id: 'json-parser', name: 'JSON 解析', category: 'transform',
+    inputs: [{ id: 'in', name: '输入', type: 'string' }],
+    outputs: [{ id: 'out', name: '对象', type: 'object' }],
+    isBuiltin: true, color: '#8B5CF6',
+  },
+  {
+    id: 'data-filter', name: '数据过滤', category: 'transform',
+    inputs: [{ id: 'in', name: '输入', type: 'object' }],
+    outputs: [{ id: 'out', name: '结果', type: 'object' }],
+    isBuiltin: true, color: '#8B5CF6',
+  },
+  {
+    id: 'text-template', name: '文本模板', category: 'transform',
+    inputs: [{ id: 'in', name: '变量', type: 'object' }],
+    outputs: [{ id: 'out', name: '文本', type: 'string' }],
+    isBuiltin: true, color: '#8B5CF6',
+  },
+  {
+    id: 'condition', name: '条件分支', category: 'control',
+    inputs: [{ id: 'in', name: '输入', type: 'object' }],
+    outputs: [{ id: 'true', name: '是', type: 'object' }, { id: 'false', name: '否', type: 'object' }],
+    isBuiltin: true, color: '#F59E0B',
+  },
+  {
+    id: 'send-email', name: '发送邮件', category: 'output',
+    inputs: [{ id: 'in', name: '内容', type: 'object' }],
+    outputs: [],
+    isBuiltin: true, color: '#10B981',
+  },
+  {
+    id: 'log', name: '日志输出', category: 'output',
+    inputs: [{ id: 'in', name: '消息', type: 'string' }],
+    outputs: [],
+    isBuiltin: true, color: '#10B981',
+  },
+]
 
 interface WorkflowStore {
   // Dashboard
@@ -12,6 +63,14 @@ interface WorkflowStore {
   // Editor
   activeWorkflow: Workflow | null
   setActiveWorkflow: (workflow: Workflow | null) => void
+
+  // Canvas state
+  canvasNodes: Node[]
+  canvasEdges: Edge[]
+  onNodesChange: (changes: NodeChange[]) => void
+  onEdgesChange: (changes: EdgeChange[]) => void
+  onConnect: (connection: Connection) => void
+  addCanvasNode: (node: Node) => void
 
   // Node library
   nodeTypes: NodeTypeDefinition[]
@@ -36,7 +95,18 @@ export const useWorkflowStore = create<WorkflowStore>((set) => ({
   activeWorkflow: null,
   setActiveWorkflow: (workflow) => set({ activeWorkflow: workflow }),
 
-  nodeTypes: [],
+  canvasNodes: [],
+  canvasEdges: [],
+  onNodesChange: (changes) =>
+    set((state) => ({ canvasNodes: applyNodeChanges(changes, state.canvasNodes) })),
+  onEdgesChange: (changes) =>
+    set((state) => ({ canvasEdges: applyEdgeChanges(changes, state.canvasEdges) })),
+  onConnect: (connection) =>
+    set((state) => ({ canvasEdges: addEdge(connection, state.canvasEdges) })),
+  addCanvasNode: (node) =>
+    set((state) => ({ canvasNodes: [...state.canvasNodes, node] })),
+
+  nodeTypes: BUILTIN_NODE_TYPES,
   addNodeType: (nodeType) =>
     set((state) => ({ nodeTypes: [...state.nodeTypes, nodeType] })),
   deleteNodeType: (id) =>
