@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 4 — 工作流详情面板（WorkflowDetailPanel：名称、状态标签、描述、创建时间、最后修改时间、标签、打开编辑器按钮）
 - 2026-03-22：功能 3 — 新建工作流按钮（侧边栏头部蓝色按钮，crypto.randomUUID() 生成 ID，addWorkflow 写入 store，navigate 到 /editor/:id）
 - 2026-03-22：功能 2 — Dashboard 左侧工作流列表面板（240px，左侧工作流卡片：名称+状态标签+描述摘要+更新时间，点击高亮）
 - 2026-03-22：功能 6 — 编辑器顶部工具栏（48px，工作流名称可编辑，Ctrl+S 保存，撤销/重做 500ms debounce 历史栈，运行 mock）
@@ -113,8 +114,7 @@ frontend/src/
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 2/3/4（Dashboard 列表、新建、详情面板）：P1 优先级
-- 功能 5（搜索筛选）：P2 优先级
+- 功能 5（搜索筛选）：P2 优先级，Dashboard 搜索框按名称过滤 + Tab 切换分类
 - 功能 12/13（节点管理页）：P2 优先级
 - 功能 14/15/16（队列/日志页）：P3 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件

@@ -80,31 +80,37 @@
 - [x] handleNewWorkflow：crypto.randomUUID() 生成 ID，构造默认 Workflow（空 nodes/edges），调用 addWorkflow 写入 store，navigate 到 /editor/:id
 - [x] TypeScript 构建通过
 
+### 会话 9 - 编码 Agent（2026-03-22）
+- [x] 实现功能 4：工作流详情面板
+- [x] DashboardPage 右侧主内容区改造为条件渲染（选中时显示 WorkflowDetailPanel，未选中时显示空态）
+- [x] 新增 WorkflowDetailPanel 组件：展示工作流名称、状态标签、描述、创建时间、最后修改时间、标签、打开编辑器按钮
+- [x] handleOpenEditor：navigate 到 /editor/:id
+- [x] STATUS_LABELS 常量（active=活跃，inactive=停用，running=运行中）
+- [x] TypeScript 构建通过
+
 ---
 
 ## 当前状态
-- 阶段：P1 进行中（功能 1/2/3 已完成，功能 4 待实现）
+- 阶段：P1 已完成（功能 1/2/3/4 全部完成），下一步 P2
 - NavBar 已实现，EditorPage 适配固定导航布局
-- DashboardPage 左侧列表面板 + 新建按钮完成（功能 2+3）
-- 右侧详情区待实现（功能 4）
+- DashboardPage：左侧列表面板 + 新建按钮 + 右侧详情面板（功能 2+3+4）
 - TypeScript 编译通过，无错误
 
 ## 功能优先级
 | 优先级 | 功能 IDs | 说明 |
 |--------|----------|------|
 | P0 | 6, 7, 8, 9, 10, 11 | 已完成 |
-| P1 | 1 ✓, 2 ✓, 3 ✓, 4 | 全局导航（1）+ Dashboard 列表（2）+ 新建按钮（3）已完成；详情（4）待实现 |
+| P1 | 1 ✓, 2 ✓, 3 ✓, 4 ✓ | 已全部完成 |
 | P2 | 5, 12, 13 | 搜索筛选 + 节点管理页 |
 | P3 | 14, 15, 16 | 队列/日志页 |
 
 ---
 
 ## Next session handoff
-- **当前已完成**：功能 3（新建工作流按钮 + 导航到编辑器）
-- **下一任务**：P1 功能 4（右侧详情面板——选中工作流后显示名称/状态/修改时间 + 打开编辑器按钮）
+- **当前已完成**：功能 4（工作流详情面板 + 打开编辑器按钮）
+- **下一任务**：P2 功能 5（Dashboard 搜索与筛选：搜索框按名称过滤，Tab 切换分类）
 - **注意事项**：
-  - store 的 `workflows` 在 init 时从 localStorage 读取，为空时自动填充 MOCK_WORKFLOWS
-  - DashboardPage 右侧主内容区目前是空态占位，功能 4 会在此处显示选中工作流的详情
+  - DashboardPage 已完成 4 个功能（NavBar/侧边栏/新建按钮/详情面板）
   - `npx vite build --mode test` 必须从 `frontend/` 目录运行
   - `import type { Workflow }` 是必须的（因为 tsconfig.app.json 中 `verbatimModuleSyntax: true`）
 

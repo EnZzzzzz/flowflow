@@ -66,7 +66,7 @@
         "未选中时显示「选择一个工作流」空态（含图标）"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {

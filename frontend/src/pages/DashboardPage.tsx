@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
-import { Clock, Plus } from 'lucide-react'
+import { Clock, Plus, FileText, ArrowRight } from 'lucide-react'
 
 const STATUS_COLORS: Record<string, string> = {
   active: 'bg-green-100 text-green-700',
@@ -62,9 +62,84 @@ function EmptyState() {
   )
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  active: '活跃',
+  inactive: '停用',
+  running: '运行中',
+}
+
+function WorkflowDetailPanel({ workflow, onOpenEditor }: {
+  workflow: Workflow
+  onOpenEditor: (id: string) => void
+}) {
+  return (
+    <div className="w-full max-w-sm mx-auto px-8 py-10">
+      <div className="flex items-start gap-3 mb-6">
+        <div className="w-10 h-10 rounded-lg bg-[#4F6FFF]/10 flex items-center justify-center shrink-0">
+          <FileText size={20} className="text-[#4F6FFF]" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1">
+            <h2 className="text-lg font-semibold text-gray-900 truncate">{workflow.name}</h2>
+            <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${STATUS_COLORS[workflow.status]}`}>
+              {STATUS_LABELS[workflow.status]}
+            </span>
+          </div>
+          <p className="text-xs text-gray-400">ID: {workflow.id}</p>
+        </div>
+      </div>
+
+      <div className="space-y-4 mb-8">
+        <div>
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">描述</p>
+          <p className="text-sm text-gray-700 leading-relaxed">
+            {workflow.description || '暂无描述'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">创建时间</p>
+            <p className="text-sm text-gray-700">{formatDate(workflow.createdAt)}</p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">最后修改</p>
+            <p className="text-sm text-gray-700">{formatDate(workflow.updatedAt)}</p>
+          </div>
+        </div>
+
+        <div>
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1.5">标签</p>
+          <div className="flex flex-wrap gap-1.5">
+            {workflow.tags && workflow.tags.length > 0 ? (
+              workflow.tags.map((tag) => (
+                <span key={tag} className="text-xs px-2 py-0.5 bg-gray-100 text-gray-600 rounded">
+                  {tag}
+                </span>
+              ))
+            ) : (
+              <span className="text-xs text-gray-400">无标签</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <button
+        onClick={() => onOpenEditor(workflow.id)}
+        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#4F6FFF] text-white text-sm font-medium rounded-lg hover:bg-[#3d5ce5] transition-colors cursor-pointer"
+      >
+        打开编辑器
+        <ArrowRight size={16} />
+      </button>
+    </div>
+  )
+}
+
 export default function DashboardPage() {
   const navigate = useNavigate()
   const { workflows, selectedWorkflowId, setSelectedWorkflow, addWorkflow } = useWorkflowStore()
+
+  const selectedWorkflow = workflows.find((w) => w.id === selectedWorkflowId) ?? null
 
   const handleNewWorkflow = () => {
     const now = new Date().toISOString()
@@ -80,6 +155,10 @@ export default function DashboardPage() {
     }
     addWorkflow(newWorkflow)
     navigate(`/editor/${newWorkflow.id}`)
+  }
+
+  const handleOpenEditor = (id: string) => {
+    navigate(`/editor/${id}`)
   }
 
   return (
@@ -122,17 +201,21 @@ export default function DashboardPage() {
 
       {/* 右侧主内容区 */}
       <main className="flex-1 bg-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="1.5">
-              <path d="M9 17H7A5 5 0 0 1 7 7h2" />
-              <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
-              <line x1="8" y1="12" x2="16" y2="12" />
-            </svg>
+        {selectedWorkflow ? (
+          <WorkflowDetailPanel workflow={selectedWorkflow} onOpenEditor={handleOpenEditor} />
+        ) : (
+          <div className="text-center">
+            <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="1.5">
+                <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+                <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+                <line x1="8" y1="12" x2="16" y2="12" />
+              </svg>
+            </div>
+            <p className="text-gray-500 font-medium">选择一个工作流</p>
+            <p className="text-gray-400 text-sm mt-1">从左侧列表选择一个工作流查看详情</p>
           </div>
-          <p className="text-gray-500 font-medium">选择一个工作流</p>
-          <p className="text-gray-400 text-sm mt-1">从左侧列表选择一个工作流查看详情</p>
-        </div>
+        )}
       </main>
     </div>
   )
