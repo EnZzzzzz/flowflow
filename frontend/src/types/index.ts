@@ -59,6 +59,8 @@ export interface WorkflowRun {
   startedAt?: string
   finishedAt?: string
   currentNodeId?: string
+  totalSteps: number
+  completedSteps: number
   logs: RunLog[]
 }
 
