@@ -50,7 +50,7 @@
         "创建后导航到 /editor/:workflowId"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {

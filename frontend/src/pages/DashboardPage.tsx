@@ -1,6 +1,7 @@
+import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
-import { Clock } from 'lucide-react'
+import { Clock, Plus } from 'lucide-react'
 
 const STATUS_COLORS: Record<string, string> = {
   active: 'bg-green-100 text-green-700',
@@ -62,7 +63,24 @@ function EmptyState() {
 }
 
 export default function DashboardPage() {
-  const { workflows, selectedWorkflowId, setSelectedWorkflow } = useWorkflowStore()
+  const navigate = useNavigate()
+  const { workflows, selectedWorkflowId, setSelectedWorkflow, addWorkflow } = useWorkflowStore()
+
+  const handleNewWorkflow = () => {
+    const now = new Date().toISOString()
+    const newWorkflow: Workflow = {
+      id: crypto.randomUUID(),
+      name: '未命名工作流',
+      description: '',
+      status: 'active',
+      createdAt: now,
+      updatedAt: now,
+      nodes: [],
+      edges: [],
+    }
+    addWorkflow(newWorkflow)
+    navigate(`/editor/${newWorkflow.id}`)
+  }
 
   return (
     <div className="flex h-[calc(100vh-var(--toolbar-height))]">
@@ -70,9 +88,18 @@ export default function DashboardPage() {
       <aside
         className="w-[var(--sidebar-width)] shrink-0 bg-gray-50 border-r border-gray-200 flex flex-col overflow-hidden"
       >
-        <div className="px-3 py-3 border-b border-gray-200">
-          <h2 className="text-sm font-semibold text-gray-700">我的工作流</h2>
-          <p className="text-[11px] text-gray-400 mt-0.5">{workflows.length} 个工作流</p>
+        <div className="px-3 py-3 border-b border-gray-200 flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-semibold text-gray-700">我的工作流</h2>
+            <p className="text-[11px] text-gray-400 mt-0.5">{workflows.length} 个工作流</p>
+          </div>
+          <button
+            onClick={handleNewWorkflow}
+            className="flex items-center gap-1 px-2.5 py-1.5 bg-[#4F6FFF] text-white text-xs font-medium rounded-lg hover:bg-[#3d5ce5] transition-colors cursor-pointer"
+          >
+            <Plus size={14} />
+            新建工作流
+          </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-2 py-2">
