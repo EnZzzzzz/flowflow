@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 12 — 节点管理页列表（NodeLibraryPage：左侧 280px 分类面板 + LeftPanelTabBar（nodes 激活），主区域搜索框+分类 chip 过滤，节点卡片网格（图标+名称+分类 badge+内置/自定义 badge+端口数量+编辑/删除按钮），高度 calc(100vh - var(--toolbar-height))）
 - 2026-03-22：功能 5 — Dashboard 搜索框 + 过滤 chip（搜索框 40px + Search 图标实时过滤，三个 filter chip 最近使用/我的创建/团队共享，激活 #6366F1，无匹配「无匹配工作流」提示）
 - 2026-03-22：功能 20 — 导入工作流按钮（DashboardPage 左侧底部 Upload 图标 + 灰色按钮，mock alert）
 - 2026-03-22：功能 4 — 工作流详情面板（WorkflowDetailPanel：名称、状态标签、描述、创建时间、最后修改时间、标签、打开编辑器按钮）
@@ -119,13 +120,13 @@ frontend/src/
 - git root 是 `/Users/en/Documents/proj/workflow`（比 `frontend/` 高一层）；`git add` 从 git root 运行时路径需含 `frontend/` 前缀（如 `git add frontend/src/pages/DashboardPage.tsx`）；`npx vite build` 须在 `frontend/` 目录内运行
 - App.tsx JSX 中注意 `<div>` 配对关闭，遗漏会导致 JSX parse error
 - **tsconfig.app.json 中 `verbatimModuleSyntax: true` 要求所有 TS 类型导入必须使用 `import type`，不能用普通 import，否则 Rolldown 报错 "X is not exported"**
+- 非编辑器页面的根 div 高度不能用 `100%`（父容器无固定高度）；必须用 `height: calc(100vh - var(--toolbar-height))`（与 DashboardPage 一致）
 
 ## 外部依赖 & 配置
 - 无外部 API，当前全部为 mock 数据 + localStorage 持久化（功能 11 已完成）
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 5（搜索筛选）：P2 优先级，Dashboard 搜索框按名称过滤 + Tab 切换分类
-- 功能 12/13（节点管理页）：P2 优先级
+- 功能 13（新建/编辑自定义节点表单 + IO 配置组件）：P2，sV2hC 设计节点
 - 功能 14/15/16（队列/日志页）：P3 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件

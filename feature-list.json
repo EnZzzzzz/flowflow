@@ -212,7 +212,7 @@
         "每张卡片有「编辑」按钮（跳转编辑表单）和「删除」按钮（自定义节点才显示）"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     },
     {

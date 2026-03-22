@@ -183,12 +183,24 @@
 
 ---
 
+### 会话 17 - 编码 Agent（2026-03-22）
+- [x] 实现功能 12：节点管理页列表（NodeLibraryPage 完全重构）
+- [x] 左侧面板（280px）：LeftPanelTabBar（nodes 激活）+ 分类导航（点击高亮，各分类节点数量 badge）
+- [x] 主内容区顶部：页面标题 + 「新建节点类型」按钮（#6366F1，F13 待实现 mock alert）
+- [x] 搜索框（240px，Search 图标，实时名称过滤，focus indigo 边框）+ 分类 chip 过滤（全部/输入/转换/输出/控制/自定义）
+- [x] 节点卡片网格（auto-fill minmax 280px）：图标+圆角背景 + 名称 + 分类 badge + 内置/自定义 badge + 端口数量行 + 编辑/删除按钮
+- [x] 内置节点 badge 灰色，自定义 badge 紫色；删除按钮仅自定义节点显示
+- [x] height: calc(100vh - var(--toolbar-height)) 与 DashboardPage 保持一致
+- [x] TypeScript 构建通过
+
+---
+
 ## Next session handoff
-- **当前已完成**：F5（搜索框 + 过滤 chip），已合并到 main
-- **下一任务**：F12（节点管理页列表）或 F14（运行队列页）
+- **当前已完成**：F12（节点管理页列表），已合并到 main
+- **下一任务**：F13（新建/编辑自定义节点表单 + IO 配置组件）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
-  - NodeLibraryPanel 全部用 inline styles，不用 Tailwind
+  - NodeLibraryPanel 和 NodeLibraryPage 均使用 inline styles，不用 Tailwind
   - git root 在 `/Users/en/Documents/proj/workflow`，`git add` 路径用 `frontend/src/...`（含 frontend/ 前缀）
   - build 在 `frontend/` 目录下直接 `npx vite build`
 
@@ -197,6 +209,7 @@
 - **踩过的坑（避免重蹈覆辙）**：
   - `git add src/...`（不含 frontend/）在 git root 会失败；正确：`git add frontend/src/...`
   - `npx vite build` 须在 `frontend/` 目录内运行
+  - F12 页面高度需用 `calc(100vh - var(--toolbar-height))`（与 DashboardPage 一致），不能用 `100%`
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---
