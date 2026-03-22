@@ -5,6 +5,7 @@
 import { ReactFlowProvider } from '@xyflow/react'
 import NodeLibraryPanel from '../components/editor/NodeLibraryPanel'
 import FlowCanvas from '../components/editor/FlowCanvas'
+import EditorToolbar from '../components/editor/EditorToolbar'
 
 export default function EditorPage() {
   return (
@@ -18,27 +19,8 @@ export default function EditorPage() {
           background: '#f8f9fc',
         }}
       >
-        {/* Top toolbar — stub (Feature 6) */}
-        <div
-          style={{
-            height: 48,
-            flexShrink: 0,
-            borderBottom: '1px solid #e2e4ea',
-            background: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            padding: '0 16px',
-            gap: 12,
-          }}
-        >
-          <span style={{ fontWeight: 700, fontSize: 15, color: '#1a1a2e' }}>
-            工作流编辑器
-          </span>
-          <span style={{ color: '#ccc' }}>|</span>
-          <span style={{ fontSize: 12, color: '#aaa' }}>
-            工具栏（保存 / 运行 / 撤销）待实现 — 功能 6
-          </span>
-        </div>
+        {/* Top toolbar (Feature 6) */}
+        <EditorToolbar />
 
         {/* Main area: node panel + canvas + properties */}
         <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>

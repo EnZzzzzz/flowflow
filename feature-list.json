@@ -98,7 +98,7 @@
         "运行按钮点击后触发运行逻辑（mock）"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
