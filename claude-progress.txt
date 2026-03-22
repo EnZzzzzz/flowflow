@@ -206,21 +206,36 @@
 
 ---
 
+### 会话 19 - 编码 Agent（2026-03-22）
+- [x] 实现功能 14：运行队列左侧列表
+- [x] 左侧面板宽度 280px，顶部 LeftPanelTabBar（队列 Tab 激活）
+- [x] 运行中分组：统计行 + 各条记录卡片（脉冲动画圆点 + 状态色标签 + 步骤 badge + ChevronRight）
+- [x] 等待中分组：灰色背景卡片列表
+- [x] 点击记录高亮选中（indigo 背景 + 边框），再次点击取消选中
+- [x] WorkflowRun 类型新增 totalSteps/completedSteps 字段
+- [x] store 初始化 3 条 running + 2 条 pending mock 数据
+- [x] 中间+右侧区域显示提示占位（F15/F16 后续实现）
+- [x] TypeScript 构建通过，合并到 main
+
+---
+
 ## Next session handoff
-- **当前已完成**：F13（新建/编辑自定义节点表单 + IO 配置组件），已合并到 main
-- **下一任务**：F14（运行队列左侧列表：Tab 栏 + 运行中/等待中分组）
+- **当前已完成**：F14（运行队列左侧列表），已合并到 main
+- **下一任务**：F15（节点执行管道视图：白色卡片 + 彩色连线展示节点执行序列）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 和 NodeLibraryPage 均使用 inline styles，不用 Tailwind
   - git root 在 `/Users/en/Documents/proj/workflow`，`git add` 路径用 `frontend/src/...`（含 frontend/ 前缀）
   - build 在 `frontend/` 目录下直接 `npx vite build`
+  - CWD 在 `/Users/en/Documents/proj/workflow/frontend`，git 命令从 CWD 执行时用 `src/...`（不含 frontend/ 前缀）
 
 ### 给下一任 Agent 的便条
-- **最棘手的技术挑战**：git root 与 CWD 不一致；`git add` 从 git root 执行要加 `frontend/` 前缀
+- **最棘手的技术挑战**：git root 与 CWD 不一致；git add 时路径前缀取决于 CWD
 - **踩过的坑（避免重蹈覆辙）**：
-  - `git add src/...`（不含 frontend/）在 git root 会失败；正确：`git add frontend/src/...`
-  - `npx vite build` 须在 `frontend/` 目录内运行
-  - F12 页面高度需用 `calc(100vh - var(--toolbar-height))`
+  - `git add src/...` 在 `frontend/` 目录下执行时正确（不含 frontend/ 前缀）
+  - `git add frontend/src/...` 在 git root 执行时才正确（需含 frontend/ 前缀）
+  - npx vite build 须在 `frontend/` 目录内运行
+  - F12/F14 页面高度需用 `calc(100vh - var(--toolbar-height))`
   - edit 工具执行时 old_string 唯一性很重要，需要足够长的上下文确保唯一匹配
 - **init.sh 是否已同步**：是（本次无新依赖）
 

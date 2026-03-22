@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 14 — 运行队列左侧列表（QueuePage：左侧 280px 面板 + LeftPanelTabBar（队列激活），运行中分组（统计行 + 脉冲动画记录卡片）+ 等待中分组（灰色背景卡片列表），点击高亮选中，WorkflowRun 新增 totalSteps/completedSteps 字段，store 初始化 3 条 running + 2 条 pending mock 数据）
 - 2026-03-22：功能 13 — 新建/编辑自定义节点表单 + IO 配置组件（NodeFormDialog：520px 弹窗，名称输入框，分类选择按钮，输入/输出端口配置区（灰色圆点+名称输入框+类型下拉框+×删除按钮），蓝色添加输入按钮，粉色添加输出按钮，保存后写入 store，编辑时加载已有数据）
 - 2026-03-22：功能 12 — 节点管理页列表（NodeLibraryPage：左侧 280px 分类面板 + LeftPanelTabBar（nodes 激活），主区域搜索框+分类 chip 过滤，节点卡片网格（图标+名称+分类 badge+内置/自定义 badge+端口数量+编辑/删除按钮），高度 calc(100vh - var(--toolbar-height))）
 - 2026-03-22：功能 5 — Dashboard 搜索框 + 过滤 chip（搜索框 40px + Search 图标实时过滤，三个 filter chip 最近使用/我的创建/团队共享，激活 #6366F1，无匹配「无匹配工作流」提示）

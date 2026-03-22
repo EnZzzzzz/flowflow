@@ -247,7 +247,7 @@
         "使用 mock 数据展示至少 3 条运行中 + 2 条等待中记录"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "low"
     },
     {
