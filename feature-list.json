@@ -281,7 +281,7 @@
         "操作区：「暂停任务」按钮（amber 文字 + 图标）和「取消任务」按钮（red 文字 + 图标），均为 secondary 背景样式"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "low"
     },
     {

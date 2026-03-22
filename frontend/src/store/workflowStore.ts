@@ -249,7 +249,15 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
       currentNodeId: 'node-2',
       totalSteps: 4,
       completedSteps: 2,
-      logs: [],
+      logs: [
+        { nodeId: 'node-1', nodeName: '接收订单事件', timestamp: '10:30:05', level: 'info', message: '订单事件已接收，订单号：ORD-20260322-001' },
+        { nodeId: 'node-1', nodeName: '接收订单事件', timestamp: '10:30:06', level: 'info', message: '开始执行节点逻辑' },
+        { nodeId: 'node-1', nodeName: '接收订单事件', timestamp: '10:30:08', level: 'info', message: '节点执行完成，输出：{ orderId, amount, customer }' },
+        { nodeId: 'node-2', nodeName: '库存检查', timestamp: '10:30:09', level: 'info', message: '开始执行节点逻辑' },
+        { nodeId: 'node-2', nodeName: '库存检查', timestamp: '10:30:10', level: 'warn', message: '商品 A 库存不足，当前库存：5' },
+        { nodeId: 'node-2', nodeName: '库存检查', timestamp: '10:30:11', level: 'info', message: '节点执行完成' },
+        { nodeId: 'node-3', nodeName: '支付验证', timestamp: '10:30:12', level: 'info', message: '开始执行节点逻辑' },
+      ],
     },
     {
       id: 'run-2',
@@ -260,7 +268,11 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
       currentNodeId: 'node-1',
       totalSteps: 3,
       completedSteps: 1,
-      logs: [],
+      logs: [
+        { nodeId: 'node-1', nodeName: '用户注册', timestamp: '11:00:01', level: 'info', message: '接收注册请求：user@example.com' },
+        { nodeId: 'node-1', nodeName: '用户注册', timestamp: '11:00:02', level: 'info', message: '写入用户表完成，uid: 88421' },
+        { nodeId: 'node-1', nodeName: '用户注册', timestamp: '11:00:03', level: 'info', message: '发送欢迎邮件至 user@example.com' },
+      ],
     },
     {
       id: 'run-3',

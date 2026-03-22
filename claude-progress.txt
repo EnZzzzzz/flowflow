@@ -107,9 +107,8 @@
 ---
 
 ## 当前状态
-- 阶段：P1 完成，P2 进行中，UI 修复全部完成
-- 已完成：1/2/3/4/5（Dashboard）+ 6/7/8/9/10/11（Editor）+ 12/13（节点管理）+ 17/18/19/20/21/22/23（UI 修复）= 20 个功能
-- 待实现：14/15/16（P3：队列/日志页）= 3 个功能
+- 阶段：全部完成（23/23 功能开发完毕）
+- 已完成：1-23 全部功能
 
 ## 功能优先级
 | 优先级 | 功能 IDs | 说明 |
@@ -119,7 +118,7 @@
 | UI修复-高 | 17, 18, 19, 21, 22 | 主色/Tab栏/卡片图标/编辑器Tab/节点库宽度 |
 | UI修复-中 | 20, 23 | 导入按钮/删除节点按钮 |
 | P2 | 5, 12, 13 | 搜索筛选 + 节点管理页 |
-| P3 | 14, 15, 16 | 队列/日志页 |
+| P3 | 14 ✓, 15 ✓, 16 ✓ | 队列/日志页（全部完成） |
 
 ---
 
@@ -228,11 +227,22 @@
 - [x] QueuePage 选中 run 后显示 pipeline 视图（F16 stub 预留右侧 300px）
 - [x] TypeScript 构建通过，合并到 main
 
+### 会话 21 - 编码 Agent（2026-03-22）
+- [x] 实现功能 16：运行详情与日志面板
+- [x] 新增 RunDetailPanel 组件（frontend/src/components/queue/RunDetailPanel.tsx）
+- [x] 右侧面板 header（任务详情 + X 关闭按钮），width 300px
+- [x] 基本信息区：任务ID/开始时间/耗时/操作者/状态，key-value 行格式
+- [x] 执行步骤卡片：进度条 + 步骤列表（CheckCircle2/脉冲圆点/Clock 图标，Link 图标）
+- [x] 执行日志卡片：#0F172A 深色终端，时间戳+INFO/WARN/ERROR+节点名+消息，auto-scroll
+- [x] 操作区：暂停任务按钮（amber secondary）+ 取消任务按钮（red secondary）
+- [x] store 新增 run-1/run-2 mock logs（真实日志数据）
+- [x] TypeScript 构建通过，合并到 main
+
 ---
 
 ## Next session handoff
-- **当前已完成**：F15（节点执行管道视图），已合并到 main
-- **下一任务**：F16（运行详情与日志面板：任务详情+执行步骤进度+执行日志深色终端+暂停/取消按钮）
+- **当前已完成**：F16（运行详情与日志面板），全部 23 个功能开发完成！
+- **下一任务**：无，所有功能均已完成
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 和 NodeLibraryPage 均使用 inline styles，不用 Tailwind
@@ -246,9 +256,11 @@
   - `git add src/...` 在 `frontend/` 目录下执行时正确（不含 frontend/ 前缀）
   - `git add frontend/src/...` 在 git root 执行时才正确（需含 frontend/ 前缀）
   - npx vite build 须在 `frontend/` 目录内运行
-  - F12/F14/F15 页面高度需用 `calc(100vh - var(--toolbar-height))`
+  - F12/F14/F15/F16 页面高度需用 `calc(100vh - var(--toolbar-height))`
   - edit 工具执行时 old_string 唯一性很重要，需要足够长的上下文确保唯一匹配
   - PipelineCanvas 已创建在 `frontend/src/components/queue/PipelineCanvas.tsx`，按 run id 映射 mock pipeline 数据（MOCK_PIPELINES）
+  - RunDetailPanel 已创建在 `frontend/src/components/queue/RunDetailPanel.tsx`，基本信息和执行步骤区用 inline styles，日志终端用 monospace
+  - WorkflowRun.logs 字段类型为 RunLog[]，包含 timestamp/level/message/nodeName
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

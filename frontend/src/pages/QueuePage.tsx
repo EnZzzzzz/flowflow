@@ -1,6 +1,7 @@
 import { useWorkflowStore } from '../store/workflowStore'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
 import PipelineCanvas from '../components/queue/PipelineCanvas'
+import RunDetailPanel from '../components/queue/RunDetailPanel'
 import type { WorkflowRun } from '../types'
 import { Clock, CheckCircle2, Circle, ChevronRight } from 'lucide-react'
 
@@ -235,22 +236,11 @@ export default function QueuePage() {
         <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
           {/* Center: pipeline canvas */}
           <PipelineCanvas run={runs.find((r) => r.id === selectedRunId)!} />
-          {/* Right: detail panel stub (F16) */}
-          <div
-            style={{
-              width: 300,
-              flexShrink: 0,
-              borderLeft: '1px solid #E5E7EB',
-              background: '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#9CA3AF',
-              fontSize: 13,
-            }}
-          >
-            任务详情面板（F16）
-          </div>
+          {/* Right: detail panel (F16) */}
+          <RunDetailPanel
+            run={runs.find((r) => r.id === selectedRunId)!}
+            onClose={() => setSelectedRun(null)}
+          />
         </div>
       ) : (
         <div

@@ -4,7 +4,8 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
-- 2026-03-22：功能 15 — 节点执行管道视图（PipelineCanvas 组件：白色卡片+drop-shadow+顶部彩色 border，节点名称+状态 dot 列表，节点间彩色连线（绿=完成/蓝=运行中/灰=未开始），当前执行节点蓝色高亮边框，放大/缩小/重置控制，每个 run 对应独立 mock pipeline 数据（3-5 节点），QueuePage 选中 run 后显示 pipeline 视图，F16 预留右侧 300px）
+- 2026-03-22：功能 16 — 运行详情与日志面板（RunDetailPanel：任务详情 header + X 关闭按钮，key-value 基本信息区（任务ID/开始时间/耗时/操作者/状态），执行步骤进度条 + 步骤列表（带图标/可点击），深色终端日志（#0F172A 背景，时间戳+级别+节点名+消息彩色区分），暂停/取消任务按钮（amber/red secondary 背景），auto-scroll logs）
+- 2026-03-22：功能 15 — 节点执行管道视图（PipelineCanvas 组件：白色卡片+drop-shadow+顶部彩色 border，节点名称+状态 dot 列表，节点间彩色连线（绿=完成/蓝=运行中/灰=未开始），当前执行节点蓝色高亮边框，放大/缩小/重置控制，每个 run 对应独立 mock pipeline 数据（3-5 节点），QueuePage 选中 run 后显示 pipeline 视图）
 - 2026-03-22：功能 14 — 运行队列左侧列表（QueuePage：左侧 280px 面板 + LeftPanelTabBar（队列激活），运行中分组（统计行 + 脉冲动画记录卡片）+ 等待中分组（灰色背景卡片列表），点击高亮选中，WorkflowRun 新增 totalSteps/completedSteps 字段，store 初始化 3 条 running + 2 条 pending mock 数据）
 - 2026-03-22：功能 13 — 新建/编辑自定义节点表单 + IO 配置组件（NodeFormDialog：520px 弹窗，名称输入框，分类选择按钮，输入/输出端口配置区（灰色圆点+名称输入框+类型下拉框+×删除按钮），蓝色添加输入按钮，粉色添加输出按钮，保存后写入 store，编辑时加载已有数据）
 - 2026-03-22：功能 12 — 节点管理页列表（NodeLibraryPage：左侧 280px 分类面板 + LeftPanelTabBar（nodes 激活），主区域搜索框+分类 chip 过滤，节点卡片网格（图标+名称+分类 badge+内置/自定义 badge+端口数量+编辑/删除按钮），高度 calc(100vh - var(--toolbar-height))）
@@ -43,7 +44,8 @@ frontend/src/
 │   ├── LeftPanelTabBar.tsx     # 左侧面板 Tab 栏（nodes/workflows/queue，队列 badge，共用组件）
 │   ├── NodeFormDialog.tsx    # 新建/编辑节点弹窗（名称+分类+IO端口配置）
 │   ├── queue/
-│   │   └── PipelineCanvas.tsx  # F15：节点执行管道视图（白色卡片+彩色连线+缩放控制）
+│   │   ├── PipelineCanvas.tsx  # F15：节点执行管道视图（白色卡片+彩色连线+缩放控制）
+│   │   └── RunDetailPanel.tsx   # F16：运行详情与日志面板（任务详情+执行步骤+日志终端+暂停/取消按钮）
 │   └── editor/
 │       ├── CustomNode.tsx      # React Flow 自定义节点（白色卡片样式）
 │       ├── EditorToolbar.tsx   # 编辑器顶部工具栏（保存/运行/撤销/重做/名称编辑）
@@ -136,5 +138,4 @@ frontend/src/
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 16（队列/日志页）：运行详情与日志面板（P3 优先级，最后一个待实现功能）
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件
