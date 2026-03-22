@@ -6,6 +6,7 @@ import { ReactFlowProvider } from '@xyflow/react'
 import NodeLibraryPanel from '../components/editor/NodeLibraryPanel'
 import FlowCanvas from '../components/editor/FlowCanvas'
 import EditorToolbar from '../components/editor/EditorToolbar'
+import PropsPanel from '../components/editor/PropsPanel'
 
 export default function EditorPage() {
   return (
@@ -30,31 +31,8 @@ export default function EditorPage() {
           {/* Center: canvas (Feature 8 + 9) */}
           <FlowCanvas />
 
-          {/* Right: properties panel — stub (Feature 10) */}
-          <div
-            style={{
-              width: 280,
-              flexShrink: 0,
-              borderLeft: '1px solid #e2e4ea',
-              background: '#fff',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#bbb',
-              fontSize: 13,
-              gap: 8,
-            }}
-          >
-            <svg width="32" height="32" fill="none" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="3" stroke="#ddd" strokeWidth="1.5" />
-              <line x1="7" y1="8" x2="17" y2="8" stroke="#ddd" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="7" y1="12" x2="14" y2="12" stroke="#ddd" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="7" y1="16" x2="11" y2="16" stroke="#ddd" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-            <span>选择节点或连线查看属性</span>
-            <span style={{ fontSize: 11, color: '#ddd' }}>属性面板待实现 — 功能 10</span>
-          </div>
+          {/* Right: properties panel (Feature 10) */}
+          <PropsPanel />
         </div>
       </div>
     </ReactFlowProvider>

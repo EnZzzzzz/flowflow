@@ -71,6 +71,14 @@ interface WorkflowStore {
   onEdgesChange: (changes: EdgeChange[]) => void
   onConnect: (connection: Connection) => void
   addCanvasNode: (node: Node) => void
+  updateNodeLabel: (nodeId: string, label: string) => void
+  updateNodeConfig: (nodeId: string, config: Record<string, unknown>) => void
+
+  // Selection
+  selectedNodeId: string | null
+  selectedEdgeId: string | null
+  setSelectedNode: (id: string | null) => void
+  setSelectedEdge: (id: string | null) => void
 
   // Node library
   nodeTypes: NodeTypeDefinition[]
@@ -105,6 +113,23 @@ export const useWorkflowStore = create<WorkflowStore>((set) => ({
     set((state) => ({ canvasEdges: addEdge(connection, state.canvasEdges) })),
   addCanvasNode: (node) =>
     set((state) => ({ canvasNodes: [...state.canvasNodes, node] })),
+  updateNodeLabel: (nodeId, label) =>
+    set((state) => ({
+      canvasNodes: state.canvasNodes.map((n) =>
+        n.id === nodeId ? { ...n, data: { ...n.data, label } } : n
+      ),
+    })),
+  updateNodeConfig: (nodeId, config) =>
+    set((state) => ({
+      canvasNodes: state.canvasNodes.map((n) =>
+        n.id === nodeId ? { ...n, data: { ...n.data, config } } : n
+      ),
+    })),
+
+  selectedNodeId: null,
+  selectedEdgeId: null,
+  setSelectedNode: (id) => set({ selectedNodeId: id, selectedEdgeId: null }),
+  setSelectedEdge: (id) => set({ selectedEdgeId: id, selectedNodeId: null }),
 
   nodeTypes: BUILTIN_NODE_TYPES,
   addNodeType: (nodeType) =>

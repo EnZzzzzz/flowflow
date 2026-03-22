@@ -36,6 +36,19 @@ export default function FlowCanvas() {
     e.dataTransfer.dropEffect = 'move'
   }, [])
 
+  const onNodeClick = useCallback((_event: React.MouseEvent, node: Node) => {
+    useWorkflowStore.getState().setSelectedNode(node.id)
+  }, [])
+
+  const onEdgeClick = useCallback((_event: React.MouseEvent, edge: Edge) => {
+    useWorkflowStore.getState().setSelectedEdge(edge.id)
+  }, [])
+
+  const onPaneClick = useCallback(() => {
+    useWorkflowStore.getState().setSelectedNode(null)
+    useWorkflowStore.getState().setSelectedEdge(null)
+  }, [])
+
   const onDrop = useCallback(
     (e: React.DragEvent) => {
       e.preventDefault()
@@ -74,6 +87,9 @@ export default function FlowCanvas() {
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
+        onNodeClick={onNodeClick}
+        onEdgeClick={onEdgeClick}
+        onPaneClick={onPaneClick}
         onDragOver={onDragOver}
         onDrop={onDrop}
         nodeTypes={NODE_TYPES}

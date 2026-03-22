@@ -3,6 +3,13 @@
 ## 项目概览
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
+## 已完成功能
+- 2026-03-22：功能 6 — 编辑器顶部工具栏（48px，工作流名称可编辑，Ctrl+S 保存，撤销/重做 500ms debounce 历史栈，运行 mock）
+- 2026-03-22：功能 7 — 左侧节点库面板（按类型分组，支持搜索，可拖拽节点到画布）
+- 2026-03-22：功能 8 — 画布核心（ReactFlow，拖放节点，连线，缩放 10%-200%，平移）
+- 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
+- 2026-03-22：功能 10 — 右侧属性面板（节点标签编辑、类型徽章、端口列表、配置 key-value 编辑器；连线 source/target 信息；空白空态）
+
 ## 技术栈 & 架构
 
 ### 技术选型
@@ -19,8 +26,9 @@ frontend/src/
 │   └── editor/
 │       ├── CustomNode.tsx      # React Flow 自定义节点（白色卡片样式）
 │       ├── EditorToolbar.tsx   # 编辑器顶部工具栏（保存/运行/撤销/重做/名称编辑）
-│       ├── FlowCanvas.tsx      # 画布核心（ReactFlow + 拖放 + 连线）
-│       └── NodeLibraryPanel.tsx # 左侧节点库面板（200px，可拖拽节点）
+│       ├── FlowCanvas.tsx      # 画布核心（ReactFlow + 拖放 + 连线 + 选择监听）
+│       ├── NodeLibraryPanel.tsx # 左侧节点库面板（200px，可拖拽节点）
+│       └── PropsPanel.tsx       # 右侧属性面板（节点/连线属性编辑）
 ├── pages/
 │   ├── EditorPage.tsx          # 编辑器页（ReactFlowProvider + 布局）
 │   ├── DashboardPage.tsx       # stub
@@ -57,6 +65,10 @@ frontend/src/
 - `onNodesChange` / `onEdgesChange`：用 `applyNodeChanges` / `applyEdgeChanges` 更新
 - `onConnect`：用 `addEdge` 添加连线
 - `addCanvasNode`：拖入新节点
+- `selectedNodeId` / `selectedEdgeId`：当前选中的节点/连线 ID
+- `setSelectedNode` / `setSelectedEdge`：设置选中（互斥）
+- `updateNodeLabel`：更新节点名称（实时回写 store）
+- `updateNodeConfig`：更新节点配置（Record<string, unknown>，实时回写 store）
 
 **FlowCanvas.tsx**
 - 使用 `useReactFlow()` 的 `screenToFlowPosition` 做拖入定位
@@ -92,6 +104,7 @@ frontend/src/
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 10（属性面板）：需要监听 React Flow 的 `onNodeClick` / `onEdgeClick`，当前右侧 280px stub 替换为真实面板
 - 功能 11（localStorage 持久化）：需要序列化 `canvasNodes + canvasEdges` → 存入 workflow 对象
+- 功能 1（全局 NavBar）：DashboardPage 页面，P1 优先级
+- 功能 2/3/4（Dashboard 列表、新建、详情面板）：P1 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件

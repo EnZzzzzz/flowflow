@@ -41,11 +41,20 @@
 - [x] 运行按钮 mock（更新 activeWorkflow status 为 running + toast 提示）
 - [x] TypeScript 构建通过
 
+### 会话 4 - 编码 Agent（2026-03-22）
+- [x] 实现功能 10：右侧属性面板（PropsPanel，280px）
+- [x] 新增 store 方法：selectedNodeId/selectedEdgeId + setSelectedNode/setSelectedEdge + updateNodeLabel + updateNodeConfig
+- [x] FlowCanvas 新增 onNodeClick/onEdgeClick/onPaneClick，监听选择/取消选择
+- [x] PropsPanel：节点选中时显示标签编辑、类型徽章、端口列表、配置 key-value 编辑器
+- [x] PropsPanel：连线选中时显示 source/target 信息
+- [x] PropsPanel：空白状态显示空态提示
+- [x] TypeScript 构建通过
+
 ---
 
 ## 当前状态
-- 阶段：P0 编辑器核心实现中（功能 6/7/8/9 完成，10 待实现）
-- EditorPage 已可用：工具栏 + 节点库面板 + 画布 + 自定义节点渲染
+- 阶段：P0 编辑器核心全部完成（功能 6/7/8/9/10 完成）
+- EditorPage 已完整：工具栏 + 节点库面板 + 画布 + 自定义节点渲染 + 属性面板
 - 其他页面仍为 stub（DashboardPage, QueuePage, NodeLibraryPage）
 - TypeScript 编译通过，无错误
 
@@ -60,21 +69,19 @@
 ---
 
 ## Next session handoff
-- **当前已完成**：功能 6（编辑器工具栏）、7（节点库面板）、8（画布）、9（自定义节点）
-- **下一任务**：功能 10（属性面板），然后 P1 功能 1（全局 NavBar）
-  - 功能 10 需要监听 React Flow 的 `onNodeClick` / `onEdgeClick`，右侧 280px stub 待替换
+- **当前已完成**：功能 6（编辑器工具栏）、7（节点库面板）、8（画布）、9（自定义节点）、10（属性面板）
+- **下一任务**：P1 功能 1（全局 NavBar），或功能 11（localStorage 持久化）
 - **注意事项**：
-  - EditorPage 使用 `ReactFlowProvider` 包裹，FlowCanvas 内部用 `useReactFlow()` hook
-  - canvas 状态存在 Zustand store（canvasNodes/canvasEdges），不用组件本地 state
-  - @xyflow/react v12 的 `NodeProps` data 字段是 `Record<string, unknown>`，需要 cast
-  - 撤销/重做历史栈在 EditorToolbar 内用 ref 管理（historyRef），通过 `useWorkflowStore.setState` 直接修改 store
-  - Ctrl+S 在 window 上监听 keydown，preventDefault 防止浏览器默认行为
+  - PropsPanel 通过 useWorkflowStore 读取 selectedNodeId/selectedEdgeId
+  - FlowCanvas 中 onPaneClick 清空选择（setSelectedNode(null) + setSelectedEdge(null)）
+  - canvasNodes 中每个节点 data.config 是 Record<string, unknown>，PropsPanel 实时编辑并回写
+  - EditorPage 的 PropsPanel 用法：`<PropsPanel />` 替换了原来的 stub div
 
 ### 给下一任 Agent 的便条
 - **最棘手的技术挑战**：@xyflow/react v12 的 NodeProps 泛型 data 字段必须 extend `Record<string, unknown>`，直接用自定义类型要 cast，否则 TS 报错
 - **踩过的坑（避免重蹈覆辙）**：
   - `useReactFlow()` 必须在 `ReactFlowProvider` 内部调用，FlowCanvas 被 EditorPage 的 ReactFlowProvider 包裹，不要重复包 Provider
-  - ToolButton 的 type annotation 中 `ToolButtonProps['variant']']` 不要多写单引号，否则构建报 "Unterminated string"
+  - ToolButton 的 type annotation 中 `ToolButtonProps['variant']']` 不要多写单引号
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

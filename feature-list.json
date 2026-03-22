@@ -167,7 +167,7 @@
         "选中连线时显示连线的 source/target 信息"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
