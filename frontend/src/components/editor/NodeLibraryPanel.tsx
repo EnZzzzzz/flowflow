@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useWorkflowStore } from '../../store/workflowStore'
 import type { NodeTypeDefinition } from '../../types'
+import LeftPanelTabBar from '../LeftPanelTabBar'
 
 const CATEGORY_LABELS: Record<string, string> = {
   input: '输入',
@@ -100,7 +101,7 @@ export default function NodeLibraryPanel() {
   return (
     <div
       style={{
-        width: 200,
+        width: 280,
         flexShrink: 0,
         borderRight: '1px solid #e2e4ea',
         background: '#fff',
@@ -109,18 +110,8 @@ export default function NodeLibraryPanel() {
         overflow: 'hidden',
       }}
     >
-      {/* Header */}
-      <div
-        style={{
-          padding: '10px 10px 8px',
-          borderBottom: '1px solid #e2e4ea',
-          fontSize: 12,
-          fontWeight: 600,
-          color: '#888',
-        }}
-      >
-        节点库
-      </div>
+      {/* Tab bar */}
+      <LeftPanelTabBar activePage="nodes" />
 
       {/* Search */}
       <div style={{ padding: '6px 8px', borderBottom: '1px solid #f0f0f0' }}>

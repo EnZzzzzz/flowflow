@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
 import { Clock, Plus, FileText, ArrowRight } from 'lucide-react'
+import LeftPanelTabBar from '../components/LeftPanelTabBar'
 
 const STATUS_COLORS: Record<string, string> = {
   active: 'bg-green-100 text-green-700',
@@ -167,7 +168,9 @@ export default function DashboardPage() {
       <aside
         className="w-[var(--sidebar-width)] shrink-0 bg-gray-50 border-r border-gray-200 flex flex-col overflow-hidden"
       >
-        <div className="px-3 py-3 border-b border-gray-200 flex items-center justify-between">
+        <LeftPanelTabBar activePage="workflows" />
+
+        <div className="px-3 py-2 border-b border-gray-200 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-gray-700">我的工作流</h2>
             <p className="text-[11px] text-gray-400 mt-0.5">{workflows.length} 个工作流</p>
