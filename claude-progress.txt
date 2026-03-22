@@ -145,29 +145,39 @@
 - [x] CSS 变量 --node-panel-width 更新为 280px
 - [x] TypeScript 构建通过
 
+### 会话 13 - 编码 Agent（2026-03-22）
+- [x] 实现功能 19：工作流卡片样式升级
+- [x] Workflow 类型新增 icon/iconColor 可选字段
+- [x] MOCK_WORKFLOWS 各条配置图标（git-branch/#6366F1、database/#3B82F6、layers/#10B981）
+- [x] WorkflowCard 重构：图标圆形背景 + Lucide 图标 + 1px border + 选中 indigo 高亮
+- [x] 实现功能 22：节点库面板节点卡片样式升级
+- [x] NodeCard 重构：节点 ID→Lucide 图标映射 + 圆角背景 + 1px border + hover 分类色
+- [x] 分类标题行加 Lucide 分类图标 + 更新 fontWeight/fontSize
+- [x] TypeScript 构建通过
+
 ---
 
 ## Next session handoff
-- **当前已完成**：F17/F18/F21（主色 + Tab 栏），共用 LeftPanelTabBar 组件完成
-- **下一任务**：F19（工作流卡片 Lucide 图标 + indigo 选中样式）+ F22 剩余（节点卡片 Lucide 图标 + border）
+- **当前已完成**：F19/F22（卡片样式升级），已合并到 main
+- **下一任务**：F20（导入工作流按钮，左侧面板底部）或 F23（属性面板删除节点按钮 + 宽度 300px）
 - **注意事项**：
-  - `npx vite build --mode test` 必须从 `frontend/` 目录运行
-  - `import type` 是必须的（verbatimModuleSyntax: true）
-  - LeftPanelTabBar 已创建（components/LeftPanelTabBar.tsx），接受 `activePage: 'nodes' | 'workflows' | 'queue'`
-  - 全局主色 #6366F1，hover #4F46E5
+  - verbatimModuleSyntax: true → `import type` 必须
+  - NodeLibraryPanel 全部用 inline styles，不用 Tailwind
+  - `npx vite build --mode test` 可从项目根目录运行（vite.config.ts 在 frontend/）
 
 ### 给下一任 Agent 的便条
-- **最棘手的技术挑战**：verbatimModuleSyntax 要求所有类型导入使用 `import type`
+- **最棘手的技术挑战**：LucideIcon 类型需要 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 React.ComponentType
 - **踩过的坑（避免重蹈覆辙）**：
-  - App.tsx 的 `<div>` wrapper 关闭标签丢失会导致 JSX parse error，编辑时注意配对
-  - `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
-  - NodeLibraryPanel 用 inline styles，Tailwind 类不生效，需保持用 style={{}} 写法
-- **F19 实现参考**（工作流卡片图标）：
-  - 各工作流 mock 数据配置图标字段：git-branch/#6366F1，layers/#10B981，database/#3B82F6，mail/#F59E0B
-  - 卡片选中高亮：bg `#6366F1/10`（即 rgba(99,102,241,0.1)）+ border `#6366F1`
-- **F22 剩余参考**（节点卡片样式）：
-  - 节点条目：Lucide 彩色图标（18px）+ 节点名，白色 bg + 1px border #E5E7EB + 圆角 + padding 12px
-  - hover 时 border 变为分类主色，bg 轻微高亮
+  - ICON_MAP 中 key 是 string，但 DashboardPage 的 workflow.icon 是 `string | undefined`，需要用 `workflow.icon && ICON_MAP[workflow.icon]` 判断
+  - Lucide `LucideProps` 需要从 `lucide-react` 直接 import type
+- **F20 实现参考**（导入按钮）：
+  - 左侧面板底部，宽度撑满，`bg-gray-100 text-gray-500` secondary 样式
+  - Upload 图标（18px，灰色）+ 「导入工作流」文字
+  - onClick: `alert('导入功能待后端对接')`
+- **F23 实现参考**（删除节点）：
+  - PropsPanel 节点视图底部添加 `<button>` 删除节点（red，Trash2 图标）
+  - 调用 store 的 `onNodesChange` 传入 `{ type: 'remove', id }` 删除节点
+  - 属性面板容器宽度 props-panel-width CSS 变量改为 300px
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

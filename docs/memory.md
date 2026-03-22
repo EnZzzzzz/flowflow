@@ -13,6 +13,8 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 - 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
 - 2026-03-22：功能 10 — 右侧属性面板（节点标签编辑、类型徽章、端口列表、配置 key-value 编辑器；连线 source/target 信息；空白空态）
 - 2026-03-22：功能 11 — localStorage 持久化（`flowbuilder:workflows` 键，workflows 初始化即读取，saveActiveWorkflow 同时写 store 和 localStorage，EditorPage URL workflowId 自动恢复画布）
+- 2026-03-22：功能 19 — 工作流卡片样式升级（Workflow 类型加 icon/iconColor，MOCK_WORKFLOWS 配置图标，WorkflowCard 图标圆角背景+Lucide图标+border+indigo选中高亮）
+- 2026-03-22：功能 22 — 节点库卡片样式升级（NodeCard 全面重构：节点ID→Lucide图标映射，圆角背景，1px border，hover 分类色，分类标题加图标；背景 #F9FAFB）
 - 2026-03-22：功能 18/21 — 左侧 Tab 栏（LeftPanelTabBar 共用组件，Dashboard 工作流激活 + 编辑器节点库激活，队列 badge）
 - 2026-03-22：功能 17 — 主色调统一（全局 #4F6FFF → #6366F1 Indigo，hover → #4F46E5，8 个文件）
 - 2026-03-22：功能 1 — 全局导航栏（NavBar 组件，固定顶部 48px，三个 Tab（工作流→/dashboard、任务→/nodes、运行→/queue），当前路由高亮，用户头像）
@@ -109,6 +111,8 @@ frontend/src/
 - canvasNodes/canvasEdges 赋值给 `activeWorkflow.nodes/edges` 时需要 `as WorkflowNode[]/WorkflowEdge[]` cast（因为 WorkflowNode.data 要求特定字段，而 ReactFlow Node.data 是 Record<string, unknown>）
 - `loadWorkflowById` 中 `found.nodes as Node[]` cast 是安全的，因为创建节点时写入了正确的字段
 - NodeLibraryPanel 使用 inline styles（style={{}}），不使用 Tailwind，添加样式时保持一致
+- LucideIcon 类型需用 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 `React.ComponentType`（后者缺少 Ref 约束，TS 报错）
+- `workflow.icon` 是 `string | undefined`，ICON_MAP 查找需用 `workflow.icon && ICON_MAP[workflow.icon]` 双重判断，避免 undefined key 错误
 - `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
 - App.tsx JSX 中注意 `<div>` 配对关闭，遗漏会导致 JSX parse error
 - **tsconfig.app.json 中 `verbatimModuleSyntax: true` 要求所有 TS 类型导入必须使用 `import type`，不能用普通 import，否则 Rolldown 报错 "X is not exported"**
