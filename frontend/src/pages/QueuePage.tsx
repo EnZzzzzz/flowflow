@@ -1,5 +1,6 @@
 import { useWorkflowStore } from '../store/workflowStore'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
+import PipelineCanvas from '../components/queue/PipelineCanvas'
 import type { WorkflowRun } from '../types'
 import { Clock, CheckCircle2, Circle, ChevronRight } from 'lucide-react'
 
@@ -229,20 +230,43 @@ export default function QueuePage() {
         </div>
       </div>
 
-      {/* Center + Right panels (F15/F16 stub) */}
-      <div
-        style={{
-          flex: 1,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          color: '#9CA3AF',
-          fontSize: 14,
-          gap: 8,
-        }}
-      >
-        <span>← 选择左侧运行记录查看详情</span>
-      </div>
+      {/* Center pipeline view (F15) + right detail panel (F16 stub) */}
+      {selectedRunId ? (
+        <div style={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+          {/* Center: pipeline canvas */}
+          <PipelineCanvas run={runs.find((r) => r.id === selectedRunId)!} />
+          {/* Right: detail panel stub (F16) */}
+          <div
+            style={{
+              width: 300,
+              flexShrink: 0,
+              borderLeft: '1px solid #E5E7EB',
+              background: '#fff',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#9CA3AF',
+              fontSize: 13,
+            }}
+          >
+            任务详情面板（F16）
+          </div>
+        </div>
+      ) : (
+        <div
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#9CA3AF',
+            fontSize: 14,
+            gap: 8,
+          }}
+        >
+          <span>← 选择左侧运行记录查看详情</span>
+        </div>
+      )}
     </div>
   )
 }
