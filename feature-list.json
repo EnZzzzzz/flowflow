@@ -35,7 +35,7 @@
         "支持空列表空态展示"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {

@@ -5,12 +5,53 @@ import type { Workflow, NodeTypeDefinition, WorkflowRun, WorkflowNode, WorkflowE
 
 const STORAGE_KEY = 'flowbuilder:workflows'
 
+const MOCK_WORKFLOWS: Workflow[] = [
+  {
+    id: 'wf-1',
+    name: '用户注册流程',
+    description: '新用户注册后自动发送欢迎邮件并创建初始工作区',
+    status: 'active',
+    tags: ['用户', '自动化'],
+    createdAt: '2026-03-20T10:00:00Z',
+    updatedAt: '2026-03-22T09:30:00Z',
+    nodes: [],
+    edges: [],
+  },
+  {
+    id: 'wf-2',
+    name: '数据同步管道',
+    description: '定时从外部 API 拉取数据并同步至数据库，支持增量更新',
+    status: 'inactive',
+    tags: ['数据', '定时任务'],
+    createdAt: '2026-03-18T14:20:00Z',
+    updatedAt: '2026-03-21T16:45:00Z',
+    nodes: [],
+    edges: [],
+  },
+  {
+    id: 'wf-3',
+    name: '订单处理流',
+    description: '接收订单事件，进行库存检查和支付验证，触发发货通知',
+    status: 'running',
+    tags: ['电商', '实时'],
+    createdAt: '2026-03-15T08:00:00Z',
+    updatedAt: '2026-03-22T11:20:00Z',
+    nodes: [],
+    edges: [],
+  },
+]
+
 function loadFromStorage(): Workflow[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? (JSON.parse(raw) as Workflow[]) : []
+    if (raw) {
+      return JSON.parse(raw) as Workflow[]
+    }
+    // Seed with mock data if empty
+    saveToStorage(MOCK_WORKFLOWS)
+    return MOCK_WORKFLOWS
   } catch {
-    return []
+    return MOCK_WORKFLOWS
   }
 }
 

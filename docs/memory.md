@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 2 — Dashboard 左侧工作流列表面板（240px，左侧工作流卡片：名称+状态标签+描述摘要+更新时间，点击高亮）
 - 2026-03-22：功能 6 — 编辑器顶部工具栏（48px，工作流名称可编辑，Ctrl+S 保存，撤销/重做 500ms debounce 历史栈，运行 mock）
 - 2026-03-22：功能 7 — 左侧节点库面板（按类型分组，支持搜索，可拖拽节点到画布）
 - 2026-03-22：功能 8 — 画布核心（ReactFlow，拖放节点，连线，缩放 10%-200%，平移）
@@ -104,6 +105,7 @@ frontend/src/
 - `loadWorkflowById` 中 `found.nodes as Node[]` cast 是安全的，因为创建节点时写入了正确的字段
 - `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
 - App.tsx JSX 中注意 `<div>` 配对关闭，遗漏会导致 JSX parse error
+- **tsconfig.app.json 中 `verbatimModuleSyntax: true` 要求所有 TS 类型导入必须使用 `import type`，不能用普通 import，否则 Rolldown 报错 "X is not exported"**
 
 ## 外部依赖 & 配置
 - 无外部 API，当前全部为 mock 数据 + localStorage 持久化（功能 11 已完成）
