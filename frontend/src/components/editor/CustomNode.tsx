@@ -2,7 +2,7 @@ import { Handle, Position } from '@xyflow/react'
 import type { NodeProps } from '@xyflow/react'
 
 const CATEGORY_COLORS: Record<string, string> = {
-  input: '#4F6FFF',
+  input: '#6366F1',
   transform: '#8B5CF6',
   output: '#10B981',
   control: '#F59E0B',
@@ -28,7 +28,7 @@ export default function CustomNode({ data, selected }: NodeProps) {
     <div
       style={{
         background: '#fff',
-        border: `1.5px solid ${selected ? '#4F6FFF' : '#e2e4ea'}`,
+        border: `1.5px solid ${selected ? '#6366F1' : '#e2e4ea'}`,
         borderRadius: 8,
         boxShadow: selected
           ? '0 0 0 3px rgba(79,111,255,0.2)'

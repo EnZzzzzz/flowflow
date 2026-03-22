@@ -63,12 +63,12 @@ const BUILTIN_NODE_TYPES: NodeTypeDefinition[] = [
   {
     id: 'webhook', name: 'Webhook 触发', category: 'input',
     inputs: [], outputs: [{ id: 'out', name: '载荷', type: 'object' }],
-    isBuiltin: true, color: '#4F6FFF',
+    isBuiltin: true, color: '#6366F1',
   },
   {
     id: 'http-request', name: 'HTTP 请求', category: 'input',
     inputs: [], outputs: [{ id: 'out', name: '响应', type: 'object' }],
-    isBuiltin: true, color: '#4F6FFF',
+    isBuiltin: true, color: '#6366F1',
   },
   {
     id: 'json-parser', name: 'JSON 解析', category: 'transform',

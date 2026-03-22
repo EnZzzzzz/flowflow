@@ -3,7 +3,7 @@ import { useWorkflowStore } from '../../store/workflowStore'
 import type { Node, Edge } from '@xyflow/react'
 
 const CATEGORY_COLORS: Record<string, string> = {
-  input: '#4F6FFF',
+  input: '#6366F1',
   transform: '#8B5CF6',
   output: '#10B981',
   control: '#F59E0B',
@@ -197,7 +197,7 @@ export default function PropsPanel() {
                 outline: 'none',
                 transition: 'border-color 0.15s',
               }}
-              onFocus={(e) => (e.target.style.borderColor = '#4F6FFF')}
+              onFocus={(e) => (e.target.style.borderColor = '#6366F1')}
               onBlur={(e) => (e.target.style.borderColor = '#e2e4ea')}
             />
           </div>
@@ -333,7 +333,7 @@ export default function PropsPanel() {
                   outline: 'none',
                   minWidth: 0,
                 }}
-                onFocus={(e) => (e.target.style.borderColor = '#4F6FFF')}
+                onFocus={(e) => (e.target.style.borderColor = '#6366F1')}
                 onBlur={(e) => (e.target.style.borderColor = '#e2e4ea')}
               />
               <button
@@ -372,7 +372,7 @@ export default function PropsPanel() {
                 minWidth: 0,
                 fontFamily: 'monospace',
               }}
-              onFocus={(e) => (e.target.style.borderColor = '#4F6FFF')}
+              onFocus={(e) => (e.target.style.borderColor = '#6366F1')}
               onBlur={(e) => (e.target.style.borderColor = '#e2e4ea')}
               onKeyDown={(e) => e.key === 'Enter' && handleAddConfig()}
             />
@@ -389,7 +389,7 @@ export default function PropsPanel() {
                 outline: 'none',
                 minWidth: 0,
               }}
-              onFocus={(e) => (e.target.style.borderColor = '#4F6FFF')}
+              onFocus={(e) => (e.target.style.borderColor = '#6366F1')}
               onBlur={(e) => (e.target.style.borderColor = '#e2e4ea')}
               onKeyDown={(e) => e.key === 'Enter' && handleAddConfig()}
             />
@@ -397,7 +397,7 @@ export default function PropsPanel() {
               onClick={handleAddConfig}
               style={{
                 padding: '4px 8px',
-                background: '#4F6FFF',
+                background: '#6366F1',
                 border: 'none',
                 borderRadius: 4,
                 cursor: 'pointer',

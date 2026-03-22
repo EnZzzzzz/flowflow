@@ -192,7 +192,7 @@ export default function EditorToolbar() {
               onKeyDown={handleNameKeyDown}
               autoFocus
               style={{
-                border: '1px solid #4F6FFF',
+                border: '1px solid #6366F1',
                 borderRadius: 4,
                 padding: '2px 8px',
                 fontSize: 14,
@@ -297,7 +297,7 @@ function ToolButton({ children, onClick, disabled, variant = 'default', title }:
       color: '#374151',
     },
     primary: {
-      background: '#4F6FFF',
+      background: '#6366F1',
       color: '#fff',
     },
   }
@@ -309,12 +309,12 @@ function ToolButton({ children, onClick, disabled, variant = 'default', title }:
       title={title}
       style={{ ...baseStyle, ...variants[variant] }}
       onMouseEnter={(e) => {
-        if (!disabled && variant === 'primary') e.currentTarget.style.background = '#3b5ae8'
+        if (!disabled && variant === 'primary') e.currentTarget.style.background = '#4F46E5'
         if (!disabled && variant === 'secondary') e.currentTarget.style.background = '#e5e7eb'
         if (!disabled && variant === 'default') e.currentTarget.style.background = '#f3f4f6'
       }}
       onMouseLeave={(e) => {
-        if (!disabled && variant === 'primary') e.currentTarget.style.background = '#4F6FFF'
+        if (!disabled && variant === 'primary') e.currentTarget.style.background = '#6366F1'
         if (!disabled && variant === 'secondary') e.currentTarget.style.background = '#f3f4f6'
         if (!disabled && variant === 'default') e.currentTarget.style.background = 'transparent'
       }}

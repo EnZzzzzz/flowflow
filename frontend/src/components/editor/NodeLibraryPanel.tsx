@@ -11,7 +11,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  input: '#4F6FFF',
+  input: '#6366F1',
   transform: '#8B5CF6',
   output: '#10B981',
   control: '#F59E0B',
