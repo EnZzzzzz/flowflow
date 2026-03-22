@@ -5,6 +5,8 @@ export interface Workflow {
   description?: string
   status: 'active' | 'inactive' | 'running'
   tags?: string[]
+  icon?: string
+  iconColor?: string
   createdAt: string
   updatedAt: string
   nodes: WorkflowNode[]

@@ -1,8 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
-import { Clock, Plus, FileText, ArrowRight } from 'lucide-react'
+import { Clock, Plus, FileText, ArrowRight, GitBranch, Database, Layers, Mail, type LucideProps } from 'lucide-react'
+import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
+
+type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  'git-branch': GitBranch,
+  'database': Database,
+  'layers': Layers,
+  'mail': Mail,
+  'file-text': FileText,
+}
 
 const STATUS_COLORS: Record<string, string> = {
   active: 'bg-green-100 text-green-700',
@@ -20,29 +31,42 @@ function WorkflowCard({ workflow, isSelected, onClick }: {
   isSelected: boolean
   onClick: () => void
 }) {
+  const IconComponent = (workflow.icon && ICON_MAP[workflow.icon]) ? ICON_MAP[workflow.icon] : FileText
+  const iconColor = workflow.iconColor ?? '#9CA3AF'
+
   return (
     <button
       onClick={onClick}
-      className={`w-full text-left px-3 py-3 rounded-lg transition-all duration-150 cursor-pointer ${
-        isSelected
-          ? 'bg-blue-50 border border-blue-300 shadow-sm'
-          : 'bg-white border border-transparent hover:bg-gray-50'
-      }`}
+      style={{
+        border: isSelected ? '1px solid #6366F1' : '1px solid #E5E7EB',
+        backgroundColor: isSelected ? 'rgba(99,102,241,0.06)' : '#fff',
+      }}
+      className="w-full text-left rounded-lg transition-all duration-150 cursor-pointer hover:border-[#6366F1] hover:bg-[rgba(99,102,241,0.03)] p-3"
     >
-      <div className="flex items-start justify-between gap-2 mb-1">
-        <span className="font-medium text-sm text-gray-900 leading-tight line-clamp-1">
-          {workflow.name}
-        </span>
-        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded shrink-0 ${STATUS_COLORS[workflow.status]}`}>
-          {workflow.status === 'active' ? '活跃' : workflow.status === 'inactive' ? '停用' : '运行中'}
-        </span>
-      </div>
-      <p className="text-xs text-gray-500 line-clamp-2 mb-2 leading-relaxed">
-        {workflow.description || '暂无描述'}
-      </p>
-      <div className="flex items-center gap-1 text-[11px] text-gray-400">
-        <Clock size={10} />
-        <span>{formatDate(workflow.updatedAt)}</span>
+      <div className="flex items-start gap-2.5">
+        <div
+          className="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center"
+          style={{ backgroundColor: `${iconColor}18` }}
+        >
+          <IconComponent size={18} style={{ color: iconColor }} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 mb-0.5">
+            <span className="font-medium text-sm text-gray-900 leading-tight line-clamp-1 flex-1">
+              {workflow.name}
+            </span>
+            <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded shrink-0 ${STATUS_COLORS[workflow.status]}`}>
+              {workflow.status === 'active' ? '活跃' : workflow.status === 'inactive' ? '停用' : '运行中'}
+            </span>
+          </div>
+          <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed mb-1.5">
+            {workflow.description || '暂无描述'}
+          </p>
+          <div className="flex items-center gap-1 text-[11px] text-gray-400">
+            <Clock size={10} />
+            <span>{formatDate(workflow.updatedAt)}</span>
+          </div>
+        </div>
       </div>
     </button>
   )

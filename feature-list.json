@@ -334,7 +334,7 @@
         "mock 数据中各工作流配置对应的图标名称"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
@@ -383,7 +383,7 @@
         "拖拽功能保持不变"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
