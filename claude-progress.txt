@@ -123,14 +123,28 @@
 
 ---
 
+### 会话 11 - 编码 Agent（2026-03-22）
+- [x] 实现功能 17：主色调统一（#4F6FFF → #6366F1 Indigo）
+- [x] index.css: --brand-blue CSS 变量更新
+- [x] NavBar: 激活 Tab 从 blue 改为 indigo（bg-indigo-50/text-indigo-600）
+- [x] CustomNode: input 节点色条 + 选中边框改为 #6366F1
+- [x] NodeLibraryPanel: input 分类色改为 #6366F1
+- [x] PropsPanel: input 分类色、focus 边框、添加配置按钮改为 #6366F1
+- [x] EditorToolbar: focus 边框 + 运行按钮 + hover 颜色统一（#4F46E5）
+- [x] DashboardPage: 新建按钮、图标色、详情打开按钮改为 #6366F1，hover 为 #4F46E5
+- [x] workflowStore: input 节点 mock 色改为 #6366F1
+- [x] TypeScript 构建通过
+
+---
+
 ## Next session handoff
-- **当前已完成**：设计稿审查 + 增量功能录入（F17-F23）+ 现有 pending 功能验收标准修正
-- **下一任务**：建议从 F17（主色统一 #6366F1）开始，再 F18/F21（Tab 栏复用组件），再 F19/F22（卡片图标样式）
+- **当前已完成**：F17（主色统一 #6366F1），全局 8 个文件已替换
+- **下一任务**：F18 + F21（Dashboard/编辑器左侧 Tab 栏，抽取为共用组件 `LeftPanelTabBar`）
 - **注意事项**：
   - F18 和 F21 的 Tab 栏应抽取为共用组件（`LeftPanelTabBar`），接收 `activePage` prop
   - `npx vite build --mode test` 必须从 `frontend/` 目录运行
   - `import type { Workflow }` 是必须的（verbatimModuleSyntax: true）
-  - 设计主色为 #6366F1（Indigo），现有代码用的是 #4F6FFF，F17 需全局替换
+  - 全局主色已统一为 #6366F1，hover 色为 #4F46E5
 
 ### 给下一任 Agent 的便条
 - **最棘手的技术挑战**：verbatimModuleSyntax 要求所有类型导入使用 `import type`

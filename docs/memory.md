@@ -13,6 +13,7 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 - 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
 - 2026-03-22：功能 10 — 右侧属性面板（节点标签编辑、类型徽章、端口列表、配置 key-value 编辑器；连线 source/target 信息；空白空态）
 - 2026-03-22：功能 11 — localStorage 持久化（`flowbuilder:workflows` 键，workflows 初始化即读取，saveActiveWorkflow 同时写 store 和 localStorage，EditorPage URL workflowId 自动恢复画布）
+- 2026-03-22：功能 17 — 主色调统一（全局 #4F6FFF → #6366F1 Indigo，hover → #4F46E5，8 个文件）
 - 2026-03-22：功能 1 — 全局导航栏（NavBar 组件，固定顶部 48px，三个 Tab（工作流→/dashboard、任务→/nodes、运行→/queue），当前路由高亮，用户头像）
 
 ## 技术栈 & 架构
@@ -49,7 +50,7 @@ frontend/src/
 
 ### CSS 变量（index.css）
 ```
---brand-blue: #4F6FFF
+--brand-blue: #6366F1  /* 主色（Indigo），hover 为 #4F46E5 */
 --sidebar-width: 240px
 --node-panel-width: 200px
 --props-panel-width: 280px
@@ -57,7 +58,7 @@ frontend/src/
 ```
 
 ### 节点类型颜色约定
-- input（输入）: `#4F6FFF`（品牌蓝）
+- input（输入）: `#6366F1`（Indigo，主色）
 - transform（转换）: `#8B5CF6`（紫）
 - output（输出）: `#10B981`（绿）
 - control（控制）: `#F59E0B`（橙）

@@ -291,7 +291,7 @@
         "全局文本高亮、focus 状态边框改为 #6366F1"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
