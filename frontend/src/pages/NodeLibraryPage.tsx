@@ -8,6 +8,7 @@ import type { LucideProps } from 'lucide-react'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { NodeTypeDefinition } from '../types'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
+import NodeFormDialog from '../components/NodeFormDialog'
 
 type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>
 
@@ -51,7 +52,9 @@ const CHIP_TO_CATEGORY: Record<string, string> = {
 export default function NodeLibraryPage() {
   const [search, setSearch] = useState('')
   const [activeChip, setActiveChip] = useState('全部')
-  const { nodeTypes, deleteNodeType } = useWorkflowStore()
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [editingNode, setEditingNode] = useState<NodeTypeDefinition | null>(null)
+  const { nodeTypes, deleteNodeType, addNodeType, updateNodeType } = useWorkflowStore()
 
   const filtered = nodeTypes.filter((nt) => {
     const matchSearch =
@@ -62,7 +65,8 @@ export default function NodeLibraryPage() {
   })
 
   function handleEdit(nt: NodeTypeDefinition) {
-    alert(`编辑节点类型「${nt.name}」（F13 待实现）`)
+    setEditingNode(nt)
+    setDialogOpen(true)
   }
 
   function handleDelete(nt: NodeTypeDefinition) {
@@ -72,7 +76,16 @@ export default function NodeLibraryPage() {
   }
 
   function handleCreate() {
-    alert('新建节点类型（F13 待实现）')
+    setEditingNode(null)
+    setDialogOpen(true)
+  }
+
+  function handleSave(node: NodeTypeDefinition) {
+    if (editingNode) {
+      updateNodeType(node.id, node)
+    } else {
+      addNodeType(node)
+    }
   }
 
   return (
@@ -301,6 +314,13 @@ export default function NodeLibraryPage() {
           )}
         </div>
       </main>
+
+      <NodeFormDialog
+        open={dialogOpen}
+        editingNode={editingNode}
+        onClose={() => setDialogOpen(false)}
+        onSave={handleSave}
+      />
     </div>
   )
 }

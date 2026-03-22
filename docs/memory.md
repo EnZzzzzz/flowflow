@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 13 — 新建/编辑自定义节点表单 + IO 配置组件（NodeFormDialog：520px 弹窗，名称输入框，分类选择按钮，输入/输出端口配置区（灰色圆点+名称输入框+类型下拉框+×删除按钮），蓝色添加输入按钮，粉色添加输出按钮，保存后写入 store，编辑时加载已有数据）
 - 2026-03-22：功能 12 — 节点管理页列表（NodeLibraryPage：左侧 280px 分类面板 + LeftPanelTabBar（nodes 激活），主区域搜索框+分类 chip 过滤，节点卡片网格（图标+名称+分类 badge+内置/自定义 badge+端口数量+编辑/删除按钮），高度 calc(100vh - var(--toolbar-height))）
 - 2026-03-22：功能 5 — Dashboard 搜索框 + 过滤 chip（搜索框 40px + Search 图标实时过滤，三个 filter chip 最近使用/我的创建/团队共享，激活 #6366F1，无匹配「无匹配工作流」提示）
 - 2026-03-22：功能 20 — 导入工作流按钮（DashboardPage 左侧底部 Upload 图标 + 灰色按钮，mock alert）
@@ -38,6 +39,7 @@ frontend/src/
 ├── components/
 │   ├── NavBar.tsx              # 全局顶部导航栏（固定，48px，三个 Tab，当前路由高亮）
 │   ├── LeftPanelTabBar.tsx     # 左侧面板 Tab 栏（nodes/workflows/queue，队列 badge，共用组件）
+│   ├── NodeFormDialog.tsx    # 新建/编辑节点弹窗（名称+分类+IO端口配置）
 │   └── editor/
 │       ├── CustomNode.tsx      # React Flow 自定义节点（白色卡片样式）
 │       ├── EditorToolbar.tsx   # 编辑器顶部工具栏（保存/运行/撤销/重做/名称编辑）
@@ -84,6 +86,9 @@ frontend/src/
 - `setSelectedNode` / `setSelectedEdge`：设置选中（互斥）
 - `updateNodeLabel`：更新节点名称（实时回写 store）
 - `updateNodeConfig`：更新节点配置（Record<string, unknown>，实时回写 store）
+- `addNodeType(node)`：添加自定义节点类型到 nodeTypes 数组
+- `updateNodeType(id, updates)`：更新指定 ID 的节点类型
+- `deleteNodeType(id)`：从 nodeTypes 数组删除指定节点（仅自定义节点）
 - localStorage 持久化：`loadFromStorage()` / `saveToStorage()`（键名 `flowbuilder:workflows`）
 - `loadWorkflowById(id)`：从 workflows 数组查找，加载 nodes/edges 到 canvas
 - `saveActiveWorkflow(nodes, edges)`：将 canvasNodes/canvasEdges 写回 activeWorkflow，并更新 workflows 数组和 localStorage
@@ -127,6 +132,5 @@ frontend/src/
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 13（新建/编辑自定义节点表单 + IO 配置组件）：P2，sV2hC 设计节点
 - 功能 14/15/16（队列/日志页）：P3 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件

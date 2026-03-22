@@ -230,7 +230,7 @@
         "编辑时加载已有数据到表单"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     },
     {

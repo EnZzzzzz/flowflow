@@ -107,9 +107,9 @@
 ---
 
 ## 当前状态
-- 阶段：P1 全部完成，UI 修复需求已录入，下一步执行 P2 + UI 修复
-- 已完成：1/2/3/4（Dashboard）+ 6/7/8/9/10/11（Editor）= 11 个功能
-- 待实现：5/12/13（P2）+ 14/15/16（P3）+ 17/18/19/20/21/22/23（UI 修复）= 12 个功能
+- 阶段：P1 完成，P2 进行中，UI 修复全部完成
+- 已完成：1/2/3/4/5（Dashboard）+ 6/7/8/9/10/11（Editor）+ 12/13（节点管理）+ 17/18/19/20/21/22/23（UI 修复）= 20 个功能
+- 待实现：14/15/16（P3：队列/日志页）= 3 个功能
 
 ## 功能优先级
 | 优先级 | 功能 IDs | 说明 |
@@ -195,9 +195,20 @@
 
 ---
 
+### 会话 18 - 编码 Agent（2026-03-22）
+- [x] 实现功能 13：新建/编辑自定义节点表单 + IO 配置组件
+- [x] 新增 NodeFormDialog 组件（520px 弹窗，名称输入框 + 分类选择按钮，IO 端口配置区）
+- [x] 端口行：灰色圆点 + 名称输入框 + 类型下拉框 + × 删除按钮
+- [x] 「+ 添加输入」蓝色按钮（#EFF6FF + #3B82F6 文字）；「+ 添加输出」粉色按钮（#FDF2F8 + #EC4899 文字）
+- [x] store 新增 updateNodeType 方法（更新已有节点类型）
+- [x] NodeLibraryPage handleEdit/handleCreate 接入真实对话框，handleSave 区分新建/编辑
+- [x] TypeScript 构建通过，合并到 main
+
+---
+
 ## Next session handoff
-- **当前已完成**：F12（节点管理页列表），已合并到 main
-- **下一任务**：F13（新建/编辑自定义节点表单 + IO 配置组件）
+- **当前已完成**：F13（新建/编辑自定义节点表单 + IO 配置组件），已合并到 main
+- **下一任务**：F14（运行队列左侧列表：Tab 栏 + 运行中/等待中分组）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 和 NodeLibraryPage 均使用 inline styles，不用 Tailwind
@@ -209,7 +220,8 @@
 - **踩过的坑（避免重蹈覆辙）**：
   - `git add src/...`（不含 frontend/）在 git root 会失败；正确：`git add frontend/src/...`
   - `npx vite build` 须在 `frontend/` 目录内运行
-  - F12 页面高度需用 `calc(100vh - var(--toolbar-height))`（与 DashboardPage 一致），不能用 `100%`
+  - F12 页面高度需用 `calc(100vh - var(--toolbar-height))`
+  - edit 工具执行时 old_string 唯一性很重要，需要足够长的上下文确保唯一匹配
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

@@ -147,6 +147,7 @@ interface WorkflowStore {
   // Node library
   nodeTypes: NodeTypeDefinition[]
   addNodeType: (nodeType: NodeTypeDefinition) => void
+  updateNodeType: (id: string, updates: Partial<NodeTypeDefinition>) => void
   deleteNodeType: (id: string) => void
 
   // Queue
@@ -229,6 +230,12 @@ export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
   nodeTypes: BUILTIN_NODE_TYPES,
   addNodeType: (nodeType) =>
     set((state) => ({ nodeTypes: [...state.nodeTypes, nodeType] })),
+  updateNodeType: (id, updates) =>
+    set((state) => ({
+      nodeTypes: state.nodeTypes.map((n) =>
+        n.id === id ? { ...n, ...updates } : n
+      ),
+    })),
   deleteNodeType: (id) =>
     set((state) => ({ nodeTypes: state.nodeTypes.filter((n) => n.id !== id) })),
 
