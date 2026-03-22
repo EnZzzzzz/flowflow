@@ -137,26 +137,37 @@
 
 ---
 
+### 会话 12 - 编码 Agent（2026-03-22）
+- [x] 实现功能 18：Dashboard 左侧 Tab 栏（LeftPanelTabBar，workflows 激活）
+- [x] 实现功能 21：编辑器左侧 Tab 栏（NodeLibraryPanel 顶部，nodes 激活）
+- [x] 新增共用组件 LeftPanelTabBar（frontend/src/components/LeftPanelTabBar.tsx）
+- [x] 节点库面板宽度从 200px → 280px（F22 宽度部分）
+- [x] CSS 变量 --node-panel-width 更新为 280px
+- [x] TypeScript 构建通过
+
+---
+
 ## Next session handoff
-- **当前已完成**：F17（主色统一 #6366F1），全局 8 个文件已替换
-- **下一任务**：F18 + F21（Dashboard/编辑器左侧 Tab 栏，抽取为共用组件 `LeftPanelTabBar`）
+- **当前已完成**：F17/F18/F21（主色 + Tab 栏），共用 LeftPanelTabBar 组件完成
+- **下一任务**：F19（工作流卡片 Lucide 图标 + indigo 选中样式）+ F22 剩余（节点卡片 Lucide 图标 + border）
 - **注意事项**：
-  - F18 和 F21 的 Tab 栏应抽取为共用组件（`LeftPanelTabBar`），接收 `activePage` prop
   - `npx vite build --mode test` 必须从 `frontend/` 目录运行
-  - `import type { Workflow }` 是必须的（verbatimModuleSyntax: true）
-  - 全局主色已统一为 #6366F1，hover 色为 #4F46E5
+  - `import type` 是必须的（verbatimModuleSyntax: true）
+  - LeftPanelTabBar 已创建（components/LeftPanelTabBar.tsx），接受 `activePage: 'nodes' | 'workflows' | 'queue'`
+  - 全局主色 #6366F1，hover #4F46E5
 
 ### 给下一任 Agent 的便条
 - **最棘手的技术挑战**：verbatimModuleSyntax 要求所有类型导入使用 `import type`
 - **踩过的坑（避免重蹈覆辙）**：
   - App.tsx 的 `<div>` wrapper 关闭标签丢失会导致 JSX parse error，编辑时注意配对
   - `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
-  - 使用 `import type` 导入 TypeScript interface
-- **Tab 栏设计规格**（F18/F21 实现参考）：
-  - 高度 40px，cornerRadius=$--radius-m，背景 $--secondary（#F3F4F6）
-  - 激活 Tab：白色背景 + 底部 2px #6366F1 矩形条，文字 #6366F1 weight 500
-  - 非激活 Tab：F9FAFB 背景，文字 #6B7280 normal
-  - 队列 badge：18×18px 圆形 #EF4444，白色数字，内容为 mock 运行中数量
+  - NodeLibraryPanel 用 inline styles，Tailwind 类不生效，需保持用 style={{}} 写法
+- **F19 实现参考**（工作流卡片图标）：
+  - 各工作流 mock 数据配置图标字段：git-branch/#6366F1，layers/#10B981，database/#3B82F6，mail/#F59E0B
+  - 卡片选中高亮：bg `#6366F1/10`（即 rgba(99,102,241,0.1)）+ border `#6366F1`
+- **F22 剩余参考**（节点卡片样式）：
+  - 节点条目：Lucide 彩色图标（18px）+ 节点名，白色 bg + 1px border #E5E7EB + 圆角 + padding 12px
+  - hover 时 border 变为分类主色，bg 轻微高亮
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

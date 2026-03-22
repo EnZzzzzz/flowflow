@@ -1,7 +1,15 @@
 {
   "project": "FlowBuilder 前端",
   "description": "工作流编辑器前端，基于 React + TypeScript + React Flow",
-  "tech_stack": ["React 18", "TypeScript", "Vite", "React Flow (@xyflow/react)", "Zustand", "React Router v6", "Tailwind CSS v4"],
+  "tech_stack": [
+    "React 18",
+    "TypeScript",
+    "Vite",
+    "React Flow (@xyflow/react)",
+    "Zustand",
+    "React Router v6",
+    "Tailwind CSS v4"
+  ],
   "design_ref": "docs/req0/design.pen",
   "features": [
     {
@@ -309,7 +317,7 @@
         "「工作流」Tab 为当前页，无需跳转"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
@@ -358,7 +366,7 @@
         "Tab 栏位于左侧面板顶部，节点库内容在其下方"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {
