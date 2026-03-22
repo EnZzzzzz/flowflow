@@ -349,7 +349,7 @@
         "点击触发 mock alert（「导入功能待后端对接」）"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     },
     {

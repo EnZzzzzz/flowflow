@@ -4,6 +4,7 @@
 FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编辑器，目前编辑器画布核心已可用。
 
 ## 已完成功能
+- 2026-03-22：功能 20 — 导入工作流按钮（DashboardPage 左侧底部 Upload 图标 + 灰色按钮，mock alert）
 - 2026-03-22：功能 4 — 工作流详情面板（WorkflowDetailPanel：名称、状态标签、描述、创建时间、最后修改时间、标签、打开编辑器按钮）
 - 2026-03-22：功能 3 — 新建工作流按钮（侧边栏头部蓝色按钮，crypto.randomUUID() 生成 ID，addWorkflow 写入 store，navigate 到 /editor/:id）
 - 2026-03-22：功能 2 — Dashboard 左侧工作流列表面板（240px，左侧工作流卡片：名称+状态标签+描述摘要+更新时间，点击高亮）
@@ -114,7 +115,7 @@ frontend/src/
 - NodeLibraryPanel 使用 inline styles（style={{}}），不使用 Tailwind，添加样式时保持一致
 - LucideIcon 类型需用 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 `React.ComponentType`（后者缺少 Ref 约束，TS 报错）
 - `workflow.icon` 是 `string | undefined`，ICON_MAP 查找需用 `workflow.icon && ICON_MAP[workflow.icon]` 双重判断，避免 undefined key 错误
-- `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
+- Bash CWD 在 `frontend/` 下（非项目根）：`npx vite build` 直接运行即可（不加 `cd frontend`）；`git add` 使用 `src/...` 路径（不加 `frontend/` 前缀）；`git rev-parse --show-toplevel` 是上一层
 - App.tsx JSX 中注意 `<div>` 配对关闭，遗漏会导致 JSX parse error
 - **tsconfig.app.json 中 `verbatimModuleSyntax: true` 要求所有 TS 类型导入必须使用 `import type`，不能用普通 import，否则 Rolldown 报错 "X is not exported"**
 

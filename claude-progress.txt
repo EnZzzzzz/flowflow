@@ -166,24 +166,32 @@
 
 ---
 
+### 会话 15 - 编码 Agent（2026-03-22）
+- [x] 实现功能 20：导入工作流按钮
+- [x] DashboardPage aside 底部添加「导入工作流」按钮（Upload 图标 + 文字，#F3F4F6 背景，border-t 分隔线）
+- [x] onClick: alert('导入功能待后端对接')
+- [x] TypeScript 构建通过，合并到 main
+
+---
+
 ## Next session handoff
-- **当前已完成**：F23（属性面板删除节点 + 宽度 300px），已合并到 main
-- **下一任务**：F20（导入工作流按钮）或 F5（Dashboard 搜索筛选）
+- **当前已完成**：F20（导入工作流按钮），已合并到 main
+- **下一任务**：F5（Dashboard 搜索 + 过滤 chip）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 全部用 inline styles，不用 Tailwind
-  - `npx vite build --mode test` 从项目根目录运行即可
+  - Bash CWD 在 `frontend/`，git 根在上一层；`git add` 路径用 `src/pages/...`，build 直接 `npx vite build`
 
 ### 给下一任 Agent 的便条
-- **最棘手的技术挑战**：PropsPanel 使用全 inline styles，删除按钮样式也保持 inline（不混用 Tailwind）
+- **最棘手的技术挑战**：CWD 是 `frontend/`，git 根是上一层，注意 `git add` 路径不要加 `frontend/` 前缀
 - **踩过的坑（避免重蹈覆辙）**：
-  - LucideIcon 类型需要 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 `React.ComponentType`
-  - `workflow.icon` 是 `string | undefined`，ICON_MAP 查找需用双重判断
-- **F20 实现参考**（导入按钮）：
-  - DashboardPage 左侧面板底部，宽度撑满，secondary 背景（#F3F4F6）
-  - Upload 图标（18px，#9CA3AF）+ 「导入工作流」文字（#6B7280），flex center
-  - onClick: `alert('导入功能待后端对接')`
-  - 整个侧边栏需要 `justify-content: space-between` 或把按钮放到 flex 列的末尾（`mt-auto`）
+  - `git add frontend/src/...` 会失败（路径不对），正确写法是 `git add src/...`
+  - `cd frontend && npx vite build` 会失败，直接 `npx vite build` 即可（已在 frontend/ 内）
+- **F5 实现参考**（搜索 + 过滤 chip）：
+  - DashboardPage 列表头部下方加搜索框（高度 40px，带 Search 图标，实时过滤 workflows）
+  - 三个 filter chip：「最近使用」（默认激活）、「我的创建」、「团队共享」
+  - 激活 chip：#6366F1 背景白字；未激活：#F3F4F6 灰字
+  - 搜索无结果时显示「无匹配工作流」提示
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---
