@@ -18,7 +18,7 @@
         "当前路由高亮对应 Tab"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "high"
     },
     {

@@ -27,7 +27,7 @@ export default function EditorPage() {
     <ReactFlowProvider>
       <div
         style={{
-          height: '100vh',
+          height: 'calc(100vh - var(--toolbar-height))',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden',

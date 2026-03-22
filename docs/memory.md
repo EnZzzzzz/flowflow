@@ -10,6 +10,7 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 - 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
 - 2026-03-22：功能 10 — 右侧属性面板（节点标签编辑、类型徽章、端口列表、配置 key-value 编辑器；连线 source/target 信息；空白空态）
 - 2026-03-22：功能 11 — localStorage 持久化（`flowbuilder:workflows` 键，workflows 初始化即读取，saveActiveWorkflow 同时写 store 和 localStorage，EditorPage URL workflowId 自动恢复画布）
+- 2026-03-22：功能 1 — 全局导航栏（NavBar 组件，固定顶部 48px，三个 Tab（工作流→/dashboard、任务→/nodes、运行→/queue），当前路由高亮，用户头像）
 
 ## 技术栈 & 架构
 
@@ -24,6 +25,7 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 ```
 frontend/src/
 ├── components/
+│   ├── NavBar.tsx              # 全局顶部导航栏（固定，48px，三个 Tab，当前路由高亮）
 │   └── editor/
 │       ├── CustomNode.tsx      # React Flow 自定义节点（白色卡片样式）
 │       ├── EditorToolbar.tsx   # 编辑器顶部工具栏（保存/运行/撤销/重做/名称编辑）
@@ -93,18 +95,23 @@ frontend/src/
 > 只有编辑器页需要 ReactFlow context（`useReactFlow()` hook），放在 EditorPage 避免污染其他页面。
 
 ## 已知坑点 & 注意事项
+- NavBar 固定定位（position: fixed）与 EditorPage 100vh 布局冲突：EditorPage 用 `height: calc(100vh - var(--toolbar-height))`，非编辑器页面 App.tsx 用 `pt-[var(--toolbar-height)]` wrapper 避免内容被 NavBar 遮挡
 - `useReactFlow()` 必须在 `ReactFlowProvider` 内部调用，不要在 EditorPage 层调用，因为 Provider 就在 EditorPage 里
 - @xyflow/react v12 的 `NodeProps` 泛型限制：data 必须 extend `Record<string, unknown>`，自定义类型直接传会 TS 报错，需要用 `data as CustomNodeData` cast
 - `nodeTypes` 对象（传给 ReactFlow 的）必须定义在组件外部为常量，否则每次渲染重建会导致节点闪烁重新渲染
 - `@xyflow/react/dist/style.css` 必须在 FlowCanvas 里 import，否则 Handle 和边框样式缺失
 - canvasNodes/canvasEdges 赋值给 `activeWorkflow.nodes/edges` 时需要 `as WorkflowNode[]/WorkflowEdge[]` cast（因为 WorkflowNode.data 要求特定字段，而 ReactFlow Node.data 是 Record<string, unknown>）
 - `loadWorkflowById` 中 `found.nodes as Node[]` cast 是安全的，因为创建节点时写入了正确的字段
+- `npx vite build --mode test` 必须从 `frontend/` 目录运行（不是项目根目录）
+- App.tsx JSX 中注意 `<div>` 配对关闭，遗漏会导致 JSX parse error
 
 ## 外部依赖 & 配置
 - 无外部 API，当前全部为 mock 数据 + localStorage 持久化（功能 11 已完成）
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 1（全局 NavBar）：DashboardPage 页面，P1 优先级
 - 功能 2/3/4（Dashboard 列表、新建、详情面板）：P1 优先级
+- 功能 5（搜索筛选）：P2 优先级
+- 功能 12/13（节点管理页）：P2 优先级
+- 功能 14/15/16（队列/日志页）：P3 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件
