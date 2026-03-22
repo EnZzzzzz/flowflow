@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
-import { Clock, Plus, FileText, ArrowRight, GitBranch, Database, Layers, Mail, type LucideProps } from 'lucide-react'
+import { Clock, Plus, FileText, ArrowRight, GitBranch, Database, Layers, Mail, Upload, type LucideProps } from 'lucide-react'
 import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
 
@@ -186,6 +186,10 @@ export default function DashboardPage() {
     navigate(`/editor/${id}`)
   }
 
+  const handleImportWorkflow = () => {
+    alert('导入功能待后端对接')
+  }
+
   return (
     <div className="flex h-[calc(100vh-var(--toolbar-height))]">
       {/* 左侧工作流列表 */}
@@ -224,6 +228,14 @@ export default function DashboardPage() {
             </div>
           )}
         </div>
+
+        <button
+          onClick={handleImportWorkflow}
+          className="flex items-center justify-center gap-2 w-full px-3 py-2.5 border-t border-gray-200 bg-[#F3F4F6] hover:bg-gray-200 transition-colors cursor-pointer shrink-0"
+        >
+          <Upload size={18} color="#9CA3AF" />
+          <span style={{ color: '#6B7280', fontSize: '13px' }}>导入工作流</span>
+        </button>
       </aside>
 
       {/* 右侧主内容区 */}
