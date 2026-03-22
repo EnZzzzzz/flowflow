@@ -264,7 +264,7 @@
         "使用 mock 数据模拟 CSV数据获取 → 数据清洗 → 数据对比 三节点流程"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "low"
     },
     {

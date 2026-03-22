@@ -217,11 +217,22 @@
 - [x] 中间+右侧区域显示提示占位（F15/F16 后续实现）
 - [x] TypeScript 构建通过，合并到 main
 
+### 会话 20 - 编码 Agent（2026-03-22）
+- [x] 实现功能 15：节点执行管道视图
+- [x] 新增 PipelineCanvas 组件（frontend/src/components/queue/）
+- [x] 白色卡片 + drop-shadow，顶部彩色 border，含节点名称 + 状态 dot 列表
+- [x] 节点间彩色圆形端口 + 彩色矩形连线（绿=完成，蓝=运行中，灰=未开始）
+- [x] 当前执行节点蓝色高亮边框（2px #3B82F6）
+- [x] 每个 run 对应独立 mock pipeline 数据（3-5 个节点）
+- [x] 底部缩放控制组件（放大/缩小/重置）
+- [x] QueuePage 选中 run 后显示 pipeline 视图（F16 stub 预留右侧 300px）
+- [x] TypeScript 构建通过，合并到 main
+
 ---
 
 ## Next session handoff
-- **当前已完成**：F14（运行队列左侧列表），已合并到 main
-- **下一任务**：F15（节点执行管道视图：白色卡片 + 彩色连线展示节点执行序列）
+- **当前已完成**：F15（节点执行管道视图），已合并到 main
+- **下一任务**：F16（运行详情与日志面板：任务详情+执行步骤进度+执行日志深色终端+暂停/取消按钮）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 和 NodeLibraryPage 均使用 inline styles，不用 Tailwind
@@ -235,8 +246,9 @@
   - `git add src/...` 在 `frontend/` 目录下执行时正确（不含 frontend/ 前缀）
   - `git add frontend/src/...` 在 git root 执行时才正确（需含 frontend/ 前缀）
   - npx vite build 须在 `frontend/` 目录内运行
-  - F12/F14 页面高度需用 `calc(100vh - var(--toolbar-height))`
+  - F12/F14/F15 页面高度需用 `calc(100vh - var(--toolbar-height))`
   - edit 工具执行时 old_string 唯一性很重要，需要足够长的上下文确保唯一匹配
+  - PipelineCanvas 已创建在 `frontend/src/components/queue/PipelineCanvas.tsx`，按 run id 映射 mock pipeline 数据（MOCK_PIPELINES）
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---
