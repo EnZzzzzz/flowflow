@@ -1,7 +1,22 @@
 import { create } from 'zustand'
 import { applyNodeChanges, applyEdgeChanges, addEdge } from '@xyflow/react'
 import type { Node, Edge, NodeChange, EdgeChange, Connection } from '@xyflow/react'
-import type { Workflow, NodeTypeDefinition, WorkflowRun } from '../types'
+import type { Workflow, NodeTypeDefinition, WorkflowRun, WorkflowNode, WorkflowEdge } from '../types'
+
+const STORAGE_KEY = 'flowbuilder:workflows'
+
+function loadFromStorage(): Workflow[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    return raw ? (JSON.parse(raw) as Workflow[]) : []
+  } catch {
+    return []
+  }
+}
+
+function saveToStorage(workflows: Workflow[]) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(workflows))
+}
 
 const BUILTIN_NODE_TYPES: NodeTypeDefinition[] = [
   {
@@ -63,6 +78,8 @@ interface WorkflowStore {
   // Editor
   activeWorkflow: Workflow | null
   setActiveWorkflow: (workflow: Workflow | null) => void
+  loadWorkflowById: (id: string) => void
+  saveActiveWorkflow: (nodes: Node[], edges: Edge[]) => void
 
   // Canvas state
   canvasNodes: Node[]
@@ -91,17 +108,48 @@ interface WorkflowStore {
   setSelectedRun: (id: string | null) => void
 }
 
-export const useWorkflowStore = create<WorkflowStore>((set) => ({
-  workflows: [],
+export const useWorkflowStore = create<WorkflowStore>((set, get) => ({
+  workflows: loadFromStorage(),
   selectedWorkflowId: null,
   setSelectedWorkflow: (id) => set({ selectedWorkflowId: id }),
-  addWorkflow: (workflow) =>
-    set((state) => ({ workflows: [...state.workflows, workflow] })),
-  deleteWorkflow: (id) =>
-    set((state) => ({ workflows: state.workflows.filter((w) => w.id !== id) })),
+  addWorkflow: (workflow) => {
+    const updated = [...get().workflows, workflow]
+    saveToStorage(updated)
+    set({ workflows: updated })
+  },
+  deleteWorkflow: (id) => {
+    const updated = get().workflows.filter((w) => w.id !== id)
+    saveToStorage(updated)
+    set({ workflows: updated })
+  },
 
   activeWorkflow: null,
   setActiveWorkflow: (workflow) => set({ activeWorkflow: workflow }),
+  loadWorkflowById: (id) => {
+    const found = get().workflows.find((w) => w.id === id)
+    if (found) {
+      set({
+        activeWorkflow: found,
+        canvasNodes: (found.nodes || []) as Node[],
+        canvasEdges: (found.edges || []) as Edge[],
+      })
+    }
+  },
+  saveActiveWorkflow: (nodes, edges) => {
+    const { activeWorkflow, workflows } = get()
+    if (!activeWorkflow) return
+    const updatedWorkflow: Workflow = {
+      ...activeWorkflow,
+      nodes: nodes as WorkflowNode[],
+      edges: edges as WorkflowEdge[],
+      updatedAt: new Date().toISOString(),
+    }
+    const updatedWorkflows = workflows.map((w) =>
+      w.id === updatedWorkflow.id ? updatedWorkflow : w
+    )
+    saveToStorage(updatedWorkflows)
+    set({ workflows: updatedWorkflows, activeWorkflow: updatedWorkflow })
+  },
 
   canvasNodes: [],
   canvasEdges: [],

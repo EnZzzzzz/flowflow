@@ -9,6 +9,7 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 - 2026-03-22：功能 8 — 画布核心（ReactFlow，拖放节点，连线，缩放 10%-200%，平移）
 - 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
 - 2026-03-22：功能 10 — 右侧属性面板（节点标签编辑、类型徽章、端口列表、配置 key-value 编辑器；连线 source/target 信息；空白空态）
+- 2026-03-22：功能 11 — localStorage 持久化（`flowbuilder:workflows` 键，workflows 初始化即读取，saveActiveWorkflow 同时写 store 和 localStorage，EditorPage URL workflowId 自动恢复画布）
 
 ## 技术栈 & 架构
 
@@ -69,6 +70,10 @@ frontend/src/
 - `setSelectedNode` / `setSelectedEdge`：设置选中（互斥）
 - `updateNodeLabel`：更新节点名称（实时回写 store）
 - `updateNodeConfig`：更新节点配置（Record<string, unknown>，实时回写 store）
+- localStorage 持久化：`loadFromStorage()` / `saveToStorage()`（键名 `flowbuilder:workflows`）
+- `loadWorkflowById(id)`：从 workflows 数组查找，加载 nodes/edges 到 canvas
+- `saveActiveWorkflow(nodes, edges)`：将 canvasNodes/canvasEdges 写回 activeWorkflow，并更新 workflows 数组和 localStorage
+- `workflows` 在 store 初始化时即从 localStorage 读取（整个应用共享）
 
 **FlowCanvas.tsx**
 - 使用 `useReactFlow()` 的 `screenToFlowPosition` 做拖入定位
@@ -87,24 +92,19 @@ frontend/src/
 **ReactFlowProvider 放在 EditorPage 而不是 App**
 > 只有编辑器页需要 ReactFlow context（`useReactFlow()` hook），放在 EditorPage 避免污染其他页面。
 
-## 已完成功能
-- 2026-03-22：功能 6 — 编辑器顶部工具栏（48px，工作流名称可编辑，Ctrl+S 保存，撤销/重做 500ms debounce 历史栈，运行 mock）
-- 2026-03-22：功能 7 — 左侧节点库面板（按类型分组，支持搜索，可拖拽节点到画布）
-- 2026-03-22：功能 8 — 画布核心（ReactFlow，拖放节点，连线，缩放 10%-200%，平移）
-- 2026-03-22：功能 9 — 自定义节点渲染（白色卡片，顶部颜色条，Handle 端口，选中蓝边框）
-
 ## 已知坑点 & 注意事项
 - `useReactFlow()` 必须在 `ReactFlowProvider` 内部调用，不要在 EditorPage 层调用，因为 Provider 就在 EditorPage 里
 - @xyflow/react v12 的 `NodeProps` 泛型限制：data 必须 extend `Record<string, unknown>`，自定义类型直接传会 TS 报错，需要用 `data as CustomNodeData` cast
 - `nodeTypes` 对象（传给 ReactFlow 的）必须定义在组件外部为常量，否则每次渲染重建会导致节点闪烁重新渲染
 - `@xyflow/react/dist/style.css` 必须在 FlowCanvas 里 import，否则 Handle 和边框样式缺失
+- canvasNodes/canvasEdges 赋值给 `activeWorkflow.nodes/edges` 时需要 `as WorkflowNode[]/WorkflowEdge[]` cast（因为 WorkflowNode.data 要求特定字段，而 ReactFlow Node.data 是 Record<string, unknown>）
+- `loadWorkflowById` 中 `found.nodes as Node[]` cast 是安全的，因为创建节点时写入了正确的字段
 
 ## 外部依赖 & 配置
-- 无外部 API，当前全部为 mock 数据 + localStorage（持久化待功能 11 实现）
+- 无外部 API，当前全部为 mock 数据 + localStorage 持久化（功能 11 已完成）
 - 开发服务器：`http://localhost:5173`
 
 ## 待研究 / 技术债
-- 功能 11（localStorage 持久化）：需要序列化 `canvasNodes + canvasEdges` → 存入 workflow 对象
 - 功能 1（全局 NavBar）：DashboardPage 页面，P1 优先级
 - 功能 2/3/4（Dashboard 列表、新建、详情面板）：P1 优先级
 - toast 提示目前内联在 EditorToolbar 中，后续可抽取为全局 Toast 组件

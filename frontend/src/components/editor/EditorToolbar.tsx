@@ -33,6 +33,7 @@ export default function EditorToolbar() {
     setActiveWorkflow,
     canvasNodes,
     canvasEdges,
+    saveActiveWorkflow,
   } = useWorkflowStore()
 
   const [workflowName, setWorkflowName] = useState(activeWorkflow?.name ?? '未命名工作流')
@@ -81,7 +82,7 @@ export default function EditorToolbar() {
     setTimeout(() => setToast(null), 2000)
   }
 
-  // Save: update activeWorkflow name + toast
+  // Save: update activeWorkflow name + canvas nodes/edges + toast
   const handleSave = useCallback(() => {
     if (!activeWorkflow) return
     setActiveWorkflow({
@@ -89,8 +90,9 @@ export default function EditorToolbar() {
       name: workflowName,
       updatedAt: new Date().toISOString(),
     })
+    saveActiveWorkflow(canvasNodes, canvasEdges)
     showToast('已保存')
-  }, [activeWorkflow, workflowName, setActiveWorkflow])
+  }, [activeWorkflow, workflowName, setActiveWorkflow, canvasNodes, canvasEdges, saveActiveWorkflow])
 
   // Ctrl+S shortcut
   useEffect(() => {

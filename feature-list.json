@@ -183,7 +183,7 @@
         "数据结构符合 WorkflowEdge / WorkflowNode 类型定义"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     },
     {
