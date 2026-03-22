@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Trash2 } from 'lucide-react'
 import { useWorkflowStore } from '../../store/workflowStore'
 import type { Node, Edge } from '@xyflow/react'
 
@@ -26,6 +27,8 @@ export default function PropsPanel() {
   const canvasEdges = useWorkflowStore((s) => s.canvasEdges)
   const updateNodeLabel = useWorkflowStore((s) => s.updateNodeLabel)
   const updateNodeConfig = useWorkflowStore((s) => s.updateNodeConfig)
+  const onNodesChange = useWorkflowStore((s) => s.onNodesChange)
+  const setSelectedNode = useWorkflowStore((s) => s.setSelectedNode)
   const nodeTypes = useWorkflowStore((s) => s.nodeTypes)
 
   const selectedNode = canvasNodes.find((n) => n.id === selectedNodeId) as Node | undefined
@@ -39,7 +42,7 @@ export default function PropsPanel() {
     return (
       <div
         style={{
-          width: 280,
+          width: 300,
           flexShrink: 0,
           borderLeft: '1px solid #e2e4ea',
           background: '#fff',
@@ -73,7 +76,7 @@ export default function PropsPanel() {
     return (
       <div
         style={{
-          width: 280,
+          width: 300,
           flexShrink: 0,
           borderLeft: '1px solid #e2e4ea',
           background: '#fff',
@@ -164,10 +167,15 @@ export default function PropsPanel() {
       updateNodeConfig(selectedNode.id, { ...config, [key]: value })
     }
 
+    const handleDeleteNode = () => {
+      onNodesChange([{ type: 'remove', id: selectedNode.id }])
+      setSelectedNode(null)
+    }
+
     return (
       <div
         style={{
-          width: 280,
+          width: 300,
           flexShrink: 0,
           borderLeft: '1px solid #e2e4ea',
           background: '#fff',
@@ -357,7 +365,7 @@ export default function PropsPanel() {
           ))}
 
           {/* Add config row */}
-          <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 4 }}>
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginTop: 4, marginBottom: 16 }}>
             <input
               value={newConfigKey}
               onChange={(e) => setNewConfigKey(e.target.value)}
@@ -411,6 +419,37 @@ export default function PropsPanel() {
               +
             </button>
           </div>
+        </div>
+
+        {/* Delete node button */}
+        <div
+          style={{
+            padding: '12px 16px',
+            borderTop: '1px solid #e2e4ea',
+            flexShrink: 0,
+          }}
+        >
+          <button
+            onClick={handleDeleteNode}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 6,
+              padding: '8px 0',
+              background: '#FEF2F2',
+              border: '1px solid #FECACA',
+              borderRadius: 6,
+              cursor: 'pointer',
+              color: '#EF4444',
+              fontSize: 13,
+              fontWeight: 500,
+            }}
+          >
+            <Trash2 size={14} />
+            删除节点
+          </button>
         </div>
       </div>
     )
