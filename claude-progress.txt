@@ -155,29 +155,35 @@
 - [x] 分类标题行加 Lucide 分类图标 + 更新 fontWeight/fontSize
 - [x] TypeScript 构建通过
 
+### 会话 14 - 编码 Agent（2026-03-22）
+- [x] 实现功能 23：属性面板删除节点按钮 + 宽度修正
+- [x] PropsPanel 三处 width: 280 → 300px（空态/连线/节点视图）
+- [x] CSS 变量 --props-panel-width: 280px → 300px
+- [x] 节点视图底部新增红色「删除节点」按钮（Trash2 图标，#FEF2F2 背景，#EF4444 文字）
+- [x] 点击调用 onNodesChange([{ type: 'remove', id }]) + setSelectedNode(null)
+- [x] 连线属性视图无删除按钮
+- [x] TypeScript 构建通过
+
 ---
 
 ## Next session handoff
-- **当前已完成**：F19/F22（卡片样式升级），已合并到 main
-- **下一任务**：F20（导入工作流按钮，左侧面板底部）或 F23（属性面板删除节点按钮 + 宽度 300px）
+- **当前已完成**：F23（属性面板删除节点 + 宽度 300px），已合并到 main
+- **下一任务**：F20（导入工作流按钮）或 F5（Dashboard 搜索筛选）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 全部用 inline styles，不用 Tailwind
-  - `npx vite build --mode test` 可从项目根目录运行（vite.config.ts 在 frontend/）
+  - `npx vite build --mode test` 从项目根目录运行即可
 
 ### 给下一任 Agent 的便条
-- **最棘手的技术挑战**：LucideIcon 类型需要 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 React.ComponentType
+- **最棘手的技术挑战**：PropsPanel 使用全 inline styles，删除按钮样式也保持 inline（不混用 Tailwind）
 - **踩过的坑（避免重蹈覆辙）**：
-  - ICON_MAP 中 key 是 string，但 DashboardPage 的 workflow.icon 是 `string | undefined`，需要用 `workflow.icon && ICON_MAP[workflow.icon]` 判断
-  - Lucide `LucideProps` 需要从 `lucide-react` 直接 import type
+  - LucideIcon 类型需要 `ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>`，不能用 `React.ComponentType`
+  - `workflow.icon` 是 `string | undefined`，ICON_MAP 查找需用双重判断
 - **F20 实现参考**（导入按钮）：
-  - 左侧面板底部，宽度撑满，`bg-gray-100 text-gray-500` secondary 样式
-  - Upload 图标（18px，灰色）+ 「导入工作流」文字
+  - DashboardPage 左侧面板底部，宽度撑满，secondary 背景（#F3F4F6）
+  - Upload 图标（18px，#9CA3AF）+ 「导入工作流」文字（#6B7280），flex center
   - onClick: `alert('导入功能待后端对接')`
-- **F23 实现参考**（删除节点）：
-  - PropsPanel 节点视图底部添加 `<button>` 删除节点（red，Trash2 图标）
-  - 调用 store 的 `onNodesChange` 传入 `{ type: 'remove', id }` 删除节点
-  - 属性面板容器宽度 props-panel-width CSS 变量改为 300px
+  - 整个侧边栏需要 `justify-content: space-between` 或把按钮放到 flex 列的末尾（`mt-auto`）
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

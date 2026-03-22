@@ -399,7 +399,7 @@
         "连线属性视图中无删除按钮（仅节点有）"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     }
   ]

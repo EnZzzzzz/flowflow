@@ -15,6 +15,7 @@ FlowBuilder 前端 —— 基于 React + @xyflow/react 的工作流可视化编�
 - 2026-03-22：功能 11 — localStorage 持久化（`flowbuilder:workflows` 键，workflows 初始化即读取，saveActiveWorkflow 同时写 store 和 localStorage，EditorPage URL workflowId 自动恢复画布）
 - 2026-03-22：功能 19 — 工作流卡片样式升级（Workflow 类型加 icon/iconColor，MOCK_WORKFLOWS 配置图标，WorkflowCard 图标圆角背景+Lucide图标+border+indigo选中高亮）
 - 2026-03-22：功能 22 — 节点库卡片样式升级（NodeCard 全面重构：节点ID→Lucide图标映射，圆角背景，1px border，hover 分类色，分类标题加图标；背景 #F9FAFB）
+- 2026-03-22：功能 23 — 属性面板删除节点按钮 + 宽度修正（PropsPanel 宽度 280→300px，节点视图底部红色删除按钮，onNodesChange({type:'remove',id}) + setSelectedNode(null)，连线视图无删除按钮）
 - 2026-03-22：功能 18/21 — 左侧 Tab 栏（LeftPanelTabBar 共用组件，Dashboard 工作流激活 + 编辑器节点库激活，队列 badge）
 - 2026-03-22：功能 17 — 主色调统一（全局 #4F6FFF → #6366F1 Indigo，hover → #4F46E5，8 个文件）
 - 2026-03-22：功能 1 — 全局导航栏（NavBar 组件，固定顶部 48px，三个 Tab（工作流→/dashboard、任务→/nodes、运行→/queue），当前路由高亮，用户头像）
@@ -57,7 +58,7 @@ frontend/src/
 --brand-blue: #6366F1  /* 主色（Indigo），hover 为 #4F46E5 */
 --sidebar-width: 240px
 --node-panel-width: 280px
---props-panel-width: 280px
+--props-panel-width: 300px
 --toolbar-height: 48px
 ```
 
