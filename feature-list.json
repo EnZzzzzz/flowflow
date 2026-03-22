@@ -91,7 +91,7 @@
         "列表标题区域显示「我的工作流」及数量"
       ],
       "test_command": "npx vite build --mode test",
-      "status": "pending",
+      "status": "completed",
       "priority": "medium"
     },
     {

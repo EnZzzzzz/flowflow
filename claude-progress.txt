@@ -174,24 +174,29 @@
 
 ---
 
+### 会话 16 - 编码 Agent（2026-03-22）
+- [x] 实现功能 5：Dashboard 搜索框 + 过滤 chip
+- [x] 搜索框（40px，Search 图标，实时按名称过滤，focus indigo 边框）
+- [x] 三个 filter chip（最近使用默认激活，indigo/灰切换样式）
+- [x] 无匹配时显示「无匹配工作流」提示，工作流数量跟随过滤结果更新
+- [x] TypeScript 构建通过
+
+---
+
 ## Next session handoff
-- **当前已完成**：F20（导入工作流按钮），已合并到 main
-- **下一任务**：F5（Dashboard 搜索 + 过滤 chip）
+- **当前已完成**：F5（搜索框 + 过滤 chip），已合并到 main
+- **下一任务**：F12（节点管理页列表）或 F14（运行队列页）
 - **注意事项**：
   - verbatimModuleSyntax: true → `import type` 必须
   - NodeLibraryPanel 全部用 inline styles，不用 Tailwind
-  - Bash CWD 在 `frontend/`，git 根在上一层；`git add` 路径用 `src/pages/...`，build 直接 `npx vite build`
+  - git root 在 `/Users/en/Documents/proj/workflow`，`git add` 路径用 `frontend/src/...`（含 frontend/ 前缀）
+  - build 在 `frontend/` 目录下直接 `npx vite build`
 
 ### 给下一任 Agent 的便条
-- **最棘手的技术挑战**：CWD 是 `frontend/`，git 根是上一层，注意 `git add` 路径不要加 `frontend/` 前缀
+- **最棘手的技术挑战**：git root 与 CWD 不一致；`git add` 从 git root 执行要加 `frontend/` 前缀
 - **踩过的坑（避免重蹈覆辙）**：
-  - `git add frontend/src/...` 会失败（路径不对），正确写法是 `git add src/...`
-  - `cd frontend && npx vite build` 会失败，直接 `npx vite build` 即可（已在 frontend/ 内）
-- **F5 实现参考**（搜索 + 过滤 chip）：
-  - DashboardPage 列表头部下方加搜索框（高度 40px，带 Search 图标，实时过滤 workflows）
-  - 三个 filter chip：「最近使用」（默认激活）、「我的创建」、「团队共享」
-  - 激活 chip：#6366F1 背景白字；未激活：#F3F4F6 灰字
-  - 搜索无结果时显示「无匹配工作流」提示
+  - `git add src/...`（不含 frontend/）在 git root 会失败；正确：`git add frontend/src/...`
+  - `npx vite build` 须在 `frontend/` 目录内运行
 - **init.sh 是否已同步**：是（本次无新依赖）
 
 ---

@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useWorkflowStore } from '../store/workflowStore'
 import type { Workflow } from '../types'
-import { Clock, Plus, FileText, ArrowRight, GitBranch, Database, Layers, Mail, Upload, type LucideProps } from 'lucide-react'
+import { Clock, Plus, FileText, ArrowRight, GitBranch, Database, Layers, Mail, Upload, Search, type LucideProps } from 'lucide-react'
 import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import LeftPanelTabBar from '../components/LeftPanelTabBar'
 
@@ -160,9 +161,23 @@ function WorkflowDetailPanel({ workflow, onOpenEditor }: {
   )
 }
 
+const FILTER_CHIPS = [
+  { key: 'recent', label: '最近使用' },
+  { key: 'mine', label: '我的创建' },
+  { key: 'team', label: '团队共享' },
+] as const
+
+type FilterKey = typeof FILTER_CHIPS[number]['key']
+
 export default function DashboardPage() {
   const navigate = useNavigate()
   const { workflows, selectedWorkflowId, setSelectedWorkflow, addWorkflow } = useWorkflowStore()
+  const [searchText, setSearchText] = useState('')
+  const [activeFilter, setActiveFilter] = useState<FilterKey>('recent')
+
+  const filteredWorkflows = workflows.filter((wf) =>
+    wf.name.toLowerCase().includes(searchText.toLowerCase())
+  )
 
   const selectedWorkflow = workflows.find((w) => w.id === selectedWorkflowId) ?? null
 
@@ -201,7 +216,7 @@ export default function DashboardPage() {
         <div className="px-3 py-2 border-b border-gray-200 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-semibold text-gray-700">我的工作流</h2>
-            <p className="text-[11px] text-gray-400 mt-0.5">{workflows.length} 个工作流</p>
+            <p className="text-[11px] text-gray-400 mt-0.5">{filteredWorkflows.length} 个工作流</p>
           </div>
           <button
             onClick={handleNewWorkflow}
@@ -212,12 +227,50 @@ export default function DashboardPage() {
           </button>
         </div>
 
+        {/* 搜索框 */}
+        <div className="px-3 pt-2 pb-1">
+          <div className="relative">
+            <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+            <input
+              type="text"
+              placeholder="搜索工作流..."
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              className="w-full h-[40px] pl-8 pr-3 text-sm bg-white border border-gray-200 rounded-lg text-gray-700 placeholder-gray-400 outline-none focus:border-[#6366F1] transition-colors"
+            />
+          </div>
+        </div>
+
+        {/* 过滤 chip */}
+        <div className="px-3 pb-2 flex gap-1.5">
+          {FILTER_CHIPS.map((chip) => {
+            const isActive = activeFilter === chip.key
+            return (
+              <button
+                key={chip.key}
+                onClick={() => setActiveFilter(chip.key)}
+                className="flex-1 text-xs font-medium py-1 rounded-md transition-colors cursor-pointer"
+                style={{
+                  backgroundColor: isActive ? '#6366F1' : '#F3F4F6',
+                  color: isActive ? '#fff' : '#6B7280',
+                }}
+              >
+                {chip.label}
+              </button>
+            )
+          })}
+        </div>
+
         <div className="flex-1 overflow-y-auto px-2 py-2">
           {workflows.length === 0 ? (
             <EmptyState />
+          ) : filteredWorkflows.length === 0 ? (
+            <div className="py-10 text-center">
+              <p className="text-sm text-gray-400">无匹配工作流</p>
+            </div>
           ) : (
             <div className="flex flex-col gap-1.5">
-              {workflows.map((wf) => (
+              {filteredWorkflows.map((wf) => (
                 <WorkflowCard
                   key={wf.id}
                   workflow={wf}
