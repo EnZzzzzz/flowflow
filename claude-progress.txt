@@ -1,0 +1,64 @@
+# 项目进度日志
+
+## 项目：FlowBuilder 前端
+## 创建时间：2026-03-22
+## 目标：工作流编辑器前端，支持可视化拖拽连线、工作流列表管理、节点库管理、运行日志查看
+
+---
+
+## 会话记录
+
+### 会话 1 - 初始化 Agent（2026-03-22）
+- [x] 需求文档调研（docs/req0/前端初始化.md）
+- [x] 设计稿分析（docs/req0/design.pen）——4 个页面：编辑器(SKQlM)、列表(vCOKu)、队列(Buei5)、IO配置(sV2hC)
+- [x] 技术栈确定：React 18 + TypeScript + Vite + React Flow + Zustand + Tailwind CSS v4
+- [x] Vite 项目脚手架创建（frontend/ 目录）
+- [x] 依赖安装：@xyflow/react, zustand, react-router-dom, lucide-react, tailwindcss
+- [x] Tailwind CSS v4 接入 vite.config.ts
+- [x] 全局类型定义（src/types/index.ts）
+- [x] Zustand store 基础结构（src/store/workflowStore.ts）
+- [x] React Router 路由配置（App.tsx）
+- [x] 4 个页面 stub 创建（DashboardPage, EditorPage, QueuePage, NodeLibraryPage）
+- [x] TypeScript 类型检查通过
+- [x] feature-list.json 创建（16 个原子化功能）
+- [x] init.sh 脚本创建（含环境检查、--clean 支持）
+- [x] 初始 git 提交
+
+---
+
+## 当前状态
+- 阶段：初始化完成，项目骨架就绪
+- 所有页面为 stub（占位符），等待逐个实现
+- TypeScript 编译通过，无错误
+
+## 功能优先级
+| 优先级 | 功能 IDs | 说明 |
+|--------|----------|------|
+| P0（先做）| 6, 7, 8, 9, 10 | 编辑器核心：工具栏、节点库、画布、节点渲染、属性面板 |
+| P1 | 1, 2, 3, 4, 11 | 全局导航 + Dashboard 列表 + 保存/加载 |
+| P2 | 5, 12, 13 | 搜索筛选 + 节点管理页 |
+| P3 | 14, 15, 16 | 队列/日志页 |
+
+---
+
+## Next session handoff
+<!-- 每个 Agent 会话结束时必须更新此区域 -->
+- **当前已完成**：项目脚手架、路由、类型、store 基础结构、所有页面 stub
+- **下一任务**：实现 P0 功能——从 feature-list.json 中 ID 6~10（编辑器页）开始实现
+  - 建议顺序：8（画布）→ 9（自定义节点）→ 7（节点库面板）→ 6（工具栏）→ 10（属性面板）
+- **注意事项**：
+  - 运行 `./init.sh` 验证环境后再开始
+  - 设计稿参考 docs/req0/design.pen，节点 SKQlM 是编辑器页
+  - React Flow 使用 @xyflow/react（v12），注意 API 与旧版 reactflow 不同
+  - 颜色主题：主蓝色 #4F6FFF，见 src/index.css 中 CSS 变量
+- **未解决问题**：App.css 文件未清理（Vite 默认样式），建议下一个 Agent 删除或清空它
+
+---
+
+## 备注
+- 设计稿节点 ID 对应关系：
+  - SKQlM → 工作流编辑器页
+  - vCOKu → 工作流列表页（Dashboard）
+  - Buei5 → 运行队列/日志页
+  - sV2hC → 节点 IO 配置组件（在 NodeLibraryPage 和编辑器属性面板中复用）
+- 前后端分离，后端 API 尚未对接，当前所有数据使用 Zustand store + mock 数据

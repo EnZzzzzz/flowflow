@@ -1,0 +1,273 @@
+{
+  "project": "FlowBuilder 前端",
+  "description": "工作流编辑器前端，基于 React + TypeScript + React Flow",
+  "tech_stack": ["React 18", "TypeScript", "Vite", "React Flow (@xyflow/react)", "Zustand", "React Router v6", "Tailwind CSS v4"],
+  "design_ref": "docs/req0/design.pen",
+  "features": [
+    {
+      "id": 1,
+      "category": "infrastructure",
+      "page": "全局",
+      "description": "全局导航栏组件：顶部 NavBar，包含 FlowBuilder Logo、工作流/任务/运行 三个 Tab、用户头像区域",
+      "design_node": "vCOKu (顶部导航区域)",
+      "acceptance_criteria": [
+        "NavBar 固定在顶部，高度 48px",
+        "包含 FlowBuilder logo 文字",
+        "三个导航 Tab：工作流、任务、运行",
+        "点击 Tab 切换路由",
+        "当前路由高亮对应 Tab"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "category": "dashboard",
+      "page": "工作流列表页 (DashboardPage)",
+      "description": "左侧工作流列表面板：展示工作流卡片（名称、描述、最后修改），支持选中高亮",
+      "design_node": "vCOKu (左侧 sidebar)",
+      "acceptance_criteria": [
+        "左侧面板宽度 240px",
+        "每张卡片显示工作流名称、描述摘要",
+        "点击卡片后卡片高亮，右侧展示详情",
+        "使用 mock 数据展示至少 3 条工作流",
+        "支持空列表空态展示"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 3,
+      "category": "dashboard",
+      "page": "工作流列表页 (DashboardPage)",
+      "description": "新建工作流功能：右上角「+ 新建工作流」按钮，点击创建并跳转到编辑器",
+      "design_node": "vCOKu (右上角按钮)",
+      "acceptance_criteria": [
+        "右上角显示蓝色「+ 新建工作流」按钮",
+        "点击后生成新 workflow 并写入 Zustand store",
+        "创建后导航到 /editor/:workflowId"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 4,
+      "category": "dashboard",
+      "page": "工作流列表页 (DashboardPage)",
+      "description": "工作流详情面板：右侧展示选中工作流信息（名称、状态、修改时间）和操作入口",
+      "design_node": "vCOKu (右侧详情区域)",
+      "acceptance_criteria": [
+        "选中工作流后右侧显示详情",
+        "包含工作流名称、状态标签、最后修改时间",
+        "包含「打开编辑器」按钮，点击跳转 /editor/:workflowId",
+        "未选中时显示「选择一个工作流」空态（含图标）"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 5,
+      "category": "dashboard",
+      "page": "工作流列表页 (DashboardPage)",
+      "description": "工作流搜索与筛选：搜索框按名称过滤，Tab 切换「我的工作流 / 插件流 / 知识库流」",
+      "design_node": "vCOKu (搜索框 + Tab 组)",
+      "acceptance_criteria": [
+        "顶部搜索框实时过滤左侧列表",
+        "三个分类 Tab，点击切换分类",
+        "搜索无结果时显示「无匹配工作流」提示"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "id": 6,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "编辑器顶部工具栏：保存按钮、运行按钮、撤销/重做、工作流名称展示",
+      "design_node": "SKQlM (顶部工具栏)",
+      "acceptance_criteria": [
+        "工具栏高度 48px，固定在编辑器顶部",
+        "显示当前工作流名称（可点击编辑）",
+        "保存按钮（Ctrl+S 快捷键）触发保存到 store",
+        "撤销/重做按钮（带禁用状态）",
+        "运行按钮点击后触发运行逻辑（mock）"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 7,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "左侧节点库面板：按类型分组展示可拖拽的节点，支持搜索",
+      "design_node": "SKQlM (左侧节点面板)",
+      "acceptance_criteria": [
+        "左侧面板宽度 200px",
+        "节点按类型分组（输入/转换/输出/控制/自定义）",
+        "每个节点卡片显示名称和图标",
+        "节点可以从面板拖拽到画布",
+        "顶部搜索框过滤节点列表"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 8,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "中间画布区域：基于 React Flow 实现拖放节点、连线、缩放、平移",
+      "design_node": "SKQlM (中间画布)",
+      "acceptance_criteria": [
+        "使用 @xyflow/react 渲染流程图",
+        "支持鼠标滚轮缩放（10%-200%）",
+        "支持拖拽平移画布",
+        "从节点库拖入的节点出现在画布上",
+        "节点间可以通过拖拽端口连线",
+        "点击空白处取消选中"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 9,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "自定义节点渲染：节点显示标题、输入/输出端口，端口支持连线操作",
+      "design_node": "SKQlM (画布节点样式)",
+      "acceptance_criteria": [
+        "节点有白色卡片样式，带边框和阴影",
+        "顶部显示节点名称和类型色条",
+        "左侧渲染输入端口（Handle），右侧渲染输出端口",
+        "端口悬停高亮",
+        "选中节点时显示蓝色边框"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 10,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "右侧属性面板：选中节点后显示该节点的配置项，支持编辑",
+      "design_node": "SKQlM (右侧属性面板)",
+      "acceptance_criteria": [
+        "右侧面板宽度 280px",
+        "未选中时显示「选择节点或连线查看属性」提示",
+        "选中节点后显示节点名称、类型、以及各配置字段",
+        "配置字段变更实时更新 Zustand store",
+        "选中连线时显示连线的 source/target 信息"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "high"
+    },
+    {
+      "id": 11,
+      "category": "editor",
+      "page": "工作流编辑器页 (EditorPage)",
+      "description": "工作流保存与加载：工作流数据序列化到 localStorage，刷新后恢复",
+      "design_node": "—",
+      "acceptance_criteria": [
+        "点击保存后将当前 nodes + edges 序列化为 JSON 存入 localStorage",
+        "页面加载时从 localStorage 恢复工作流",
+        "保存成功显示 Toast 提示「已保存」",
+        "数据结构符合 WorkflowEdge / WorkflowNode 类型定义"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "id": 12,
+      "category": "nodes",
+      "page": "节点管理页 (NodeLibraryPage)",
+      "description": "节点列表页：展示所有节点类型（内置 + 自定义），支持分类查看",
+      "design_node": "sV2hC (参考 IO 配置结构)",
+      "acceptance_criteria": [
+        "页面展示所有节点类型卡片",
+        "内置节点与自定义节点用 badge 区分",
+        "卡片显示节点名称、分类、输入输出端口数量",
+        "支持按分类筛选"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "id": 13,
+      "category": "nodes",
+      "page": "节点管理页 (NodeLibraryPage)",
+      "description": "新建/编辑自定义节点：表单配置节点名称、分类，添加输入/输出端口",
+      "design_node": "sV2hC (连接点配置 UI)",
+      "acceptance_criteria": [
+        "表单包含：节点名称输入框、分类下拉框",
+        "输入端口列表：可添加/删除端口，每个端口有名称和类型",
+        "输出端口列表：同上",
+        "点击「+ 添加输入」追加一行端口配置",
+        "保存后写入 Zustand nodeTypes store",
+        "编辑时加载已有数据到表单"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "medium"
+    },
+    {
+      "id": 14,
+      "category": "queue",
+      "page": "运行队列/日志页 (QueuePage)",
+      "description": "运行队列列表：左侧展示所有工作流运行记录，包含状态、时间",
+      "design_node": "Buei5 (左侧队列列表)",
+      "acceptance_criteria": [
+        "左侧列表展示运行记录（工作流名、状态标签、开始时间）",
+        "状态用颜色区分：running=蓝、success=绿、failed=红、pending=灰",
+        "点击记录后右侧展示详情",
+        "使用 mock 数据展示至少 3 条记录"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "low"
+    },
+    {
+      "id": 15,
+      "category": "queue",
+      "page": "运行队列/日志页 (QueuePage)",
+      "description": "节点执行管道视图：中间区域展示当前运行的工作流节点序列，高亮当前执行节点",
+      "design_node": "Buei5 (中间管道区域)",
+      "acceptance_criteria": [
+        "横向展示工作流的节点序列（卡片 + 箭头）",
+        "当前执行节点卡片高亮（蓝色边框）",
+        "已完成节点显示绿色状态，失败节点显示红色",
+        "节点卡片显示名称和执行耗时"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "low"
+    },
+    {
+      "id": 16,
+      "category": "queue",
+      "page": "运行队列/日志页 (QueuePage)",
+      "description": "运行详情与日志面板：右侧展示任务详情（ID、时间、操作者）和实时日志输出",
+      "design_node": "Buei5 (右侧任务详情 + 日志)",
+      "acceptance_criteria": [
+        "右侧面板显示：任务 ID、工作流名、开始时间、操作者",
+        "日志区域以黑色终端样式展示日志条目",
+        "日志包含时间戳、级别（INFO/WARN/ERROR）、消息",
+        "日志区域超出时可滚动",
+        "底部操作按钮：取消任务（running 时）、重新运行"
+      ],
+      "test_command": "npx vite build --mode test",
+      "status": "pending",
+      "priority": "low"
+    }
+  ]
+}
